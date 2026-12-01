@@ -25,6 +25,8 @@
 //   terrenoM2      tamaño del terreno en metros cuadrados; se muestra en m² y p²   (opcional)
 //   unidadesDetalle  (multifamiliares) una sección por unidad en la ficha:
 //                  [{ titulo: { es, en }, lista: { es: [...], en: [...] } }, ...]   (opcional)
+//   precioNota     texto junto al precio, ej. { es: "Negociable", en: "Negotiable" }   (opcional)
+//   avisoFotos     aviso amarillo bajo la galería, ej. que hay renders o fotos editadas (opcional)
 //   aviso          aviso destacado en la tarjeta y la ficha, ej. "No se podrá mostrar
 //                  hasta nuevo aviso". Para quitarlo, borra la línea.          (opcional)
 // ============================================================
@@ -360,6 +362,81 @@ window.PROPIEDADES = [
       "fotos/armonia-los-prados-caguas/05-cocina.webp",
       "fotos/armonia-los-prados-caguas/06-cocina-2.webp",
       "fotos/armonia-los-prados-caguas/07-balcon.webp",
+    ],
+  },
+  {
+    id: "multifamiliar-mambiche-blanco-humacao",
+    operacion: "venta",
+    tipo: "multifamiliar",
+    inversion: true,
+    destacada: true,
+    precio: 165000,
+    precioNota: { es: "Negociable", en: "Negotiable" },
+    pueblo: "Humacao",
+    sector: "Bo. Mambiche Blanco",
+    habitaciones: 5,
+    banos: 6,
+    estacionamientos: 0,
+    unidades: 3,
+    area: 0,
+    rentaEstimada: 0,
+    avisoFotos: {
+      es: "🖼️ Aviso importante: algunas imágenes son renders con home staging virtual y buscan mostrar el potencial residencial de la propiedad.",
+      en: "🖼️ Important notice: some images are renders with virtual home staging, meant to show the property's residential potential.",
+    },
+    titulo: { es: "Multifamiliar de 3 unidades en Humacao", en: "3-unit multifamily property in Humacao" },
+    descripcion: {
+      es: "Multifamiliar de 3 unidades en el Bo. Mambiche Blanco, Humacao: un local comercial con barra y dos unidades residenciales. Tiene 3 contadores de luz, marquesina y patio. ¡Excelente para inversión o para vivir de la renta!",
+      en: "3-unit multifamily property in Bo. Mambiche Blanco, Humacao: a commercial space with a bar and two residential units. It has 3 electricity meters, a carport and a yard. Excellent for investment or to live off the rent!",
+    },
+    unidadesDetalle: [
+      {
+        titulo: { es: "1ra unidad – Comercial", en: "Unit 1 – Commercial" },
+        lista: {
+          es: ["Local con barra", "Área abierta", "2 baños", "Terraza"],
+          en: ["Space with a bar", "Open area", "2 bathrooms", "Terrace"],
+        },
+      },
+      {
+        titulo: { es: "2da unidad – Residencial grande", en: "Unit 2 – Large residential" },
+        lista: {
+          es: ["3 habitaciones", "3 baños privados", "Sala", "Cocina", "Balcón"],
+          en: ["3 bedrooms", "3 private bathrooms", "Living room", "Kitchen", "Balcony"],
+        },
+      },
+      {
+        titulo: { es: "3ra unidad – Residencial", en: "Unit 3 – Residential" },
+        lista: {
+          es: ["2 habitaciones", "1 baño", "Sala", "Cocina", "Balcón"],
+          en: ["2 bedrooms", "1 bathroom", "Living room", "Kitchen", "Balcony"],
+        },
+      },
+    ],
+    caracteristicas: {
+      es: ["3 contadores de luz", "1 utility room", "Marquesina", "Patio", "Excelente para inversión o vivir de la renta"],
+      en: ["3 electricity meters", "1 utility room", "Carport", "Yard", "Great for investment or living off the rent"],
+    },
+    fotos: [
+      "fotos/mambiche-blanco-humacao/01-fachada.webp",
+      "fotos/mambiche-blanco-humacao/02-fachada-lateral.webp",
+      "fotos/mambiche-blanco-humacao/03-local-comercial-barra.webp",
+      "fotos/mambiche-blanco-humacao/04-local-comercial-barra-2.webp",
+      "fotos/mambiche-blanco-humacao/05-terraza.webp",
+      "fotos/mambiche-blanco-humacao/06-cocina.webp",
+      "fotos/mambiche-blanco-humacao/07-sala.webp",
+      "fotos/mambiche-blanco-humacao/08-sala-pasillo.webp",
+      "fotos/mambiche-blanco-humacao/09-habitacion-1.webp",
+      "fotos/mambiche-blanco-humacao/10-habitacion-2.webp",
+      "fotos/mambiche-blanco-humacao/11-habitacion-3.webp",
+      "fotos/mambiche-blanco-humacao/12-habitacion-4.webp",
+      "fotos/mambiche-blanco-humacao/13-balcon.webp",
+      "fotos/mambiche-blanco-humacao/14-balcon-2.webp",
+      "fotos/mambiche-blanco-humacao/15-area-abierta.webp",
+      "fotos/mambiche-blanco-humacao/16-cuarto-adicional.webp",
+      "fotos/mambiche-blanco-humacao/17-bano-1.webp",
+      "fotos/mambiche-blanco-humacao/18-bano-2.webp",
+      "fotos/mambiche-blanco-humacao/19-bano-3.webp",
+      "fotos/mambiche-blanco-humacao/20-bano-4.webp",
     ],
   },
 ];

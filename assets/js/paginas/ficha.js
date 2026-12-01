@@ -62,6 +62,8 @@ window.pintarPagina = function () {
       ${fotos.length > 1 ? `<div class="miniaturas">${fotos.map((f, i) => `<button data-foto="${i}" class="${i === 0 ? "activo" : ""}" aria-label="Foto ${i + 1}">${img(f, "")}</button>`).join("")}</div>` : ""}
     </div>
 
+    ${p.avisoFotos ? `<p class="aviso-nota" style="margin-top:1rem">${esc(tx(p.avisoFotos))}</p>` : ""}
+
     <div class="ficha">
       <div>
         ${p.aviso ? `<div class="aviso-ficha">⚠️ ${esc(tx(p.aviso))}</div>` : ""}

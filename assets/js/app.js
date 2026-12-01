@@ -141,10 +141,12 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const dinero = (n) => new Intl.NumberFormat(idioma === "en" ? "en-US" : "es-PR", { style: "currency", currency: N.moneda || "USD", maximumFractionDigits: 0 }).format(n);
   const numero = (n) => new Intl.NumberFormat(idioma === "en" ? "en-US" : "es-PR").format(n);
-  const precioTexto = (p) => (!p.precio ? t("consultar") : dinero(p.precio) + (p.operacion === "renta" ? t("mes") : ""));
+  const precioTexto = (p) => (!p.precio ? t("consultar")
+    : dinero(p.precio) + (p.operacion === "renta" ? t("mes") : "") + (p.precioNota ? " " + tx(p.precioNota) : ""));
   const precio = (p) => {
     if (!p.precio) return t("consultar");
-    return p.operacion === "renta" ? `${dinero(p.precio)} <small>${t("mes")}</small>` : dinero(p.precio);
+    const nota = p.precioNota ? ` <small class="precio-nota">${esc(tx(p.precioNota))}</small>` : "";
+    return (p.operacion === "renta" ? `${dinero(p.precio)} <small>${t("mes")}</small>` : dinero(p.precio)) + nota;
   };
   const enlaceWhatsApp = (texto) => `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(texto)}`;
   const tel = (n) => "tel:" + String(n).replace(/[^\d+]/g, "");
