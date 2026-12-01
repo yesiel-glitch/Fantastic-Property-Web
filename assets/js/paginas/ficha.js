@@ -74,13 +74,13 @@ window.pintarPagina = function () {
         ${bloque(t("caracteristicas"), caracteristicas)}
         ${bloque(t("incluye"), incluye)}
         ${bloque(t("requisitos"), requisitos, "lista-check lista-requisitos")}
-        ${nota ? `<p class="aviso-nota">🔐 ${esc(nota)}</p>` : ""}
+        ${nota ? `<p class="aviso-nota">${esc(nota)}</p>` : ""}
         <h2 style="font-size:1.3rem; margin-top:1.5rem">${t("ubicacion")}</h2>
         <iframe class="mapa" loading="lazy" title="${t("ubicacion")}" src="https://maps.google.com/maps?q=${mapa}&z=12&output=embed"></iframe>
       </div>
       <aside class="ficha-lateral">
         <div class="precio" style="font-size:1.8rem">${precio(p)}</div>
-        ${nota ? `<p class="nota" style="margin:0">🔐 ${esc(nota)}</p>` : ""}
+        ${nota ? `<p class="nota" style="margin:0">${esc(nota)}</p>` : ""}
         <p class="nota">${t("agendarTexto")}</p>
         <a class="btn btn-whatsapp btn-bloque" target="_blank" rel="noopener" href="${enlaceWhatsApp(mensaje)}">${ICONO_WA.replace("<svg", '<svg style="width:20px;height:20px;fill:#fff"')} ${t("meInteresa")}</a>
         <a class="btn btn-primario btn-bloque" href="contacto.html?propiedad=${encodeURIComponent(p.id)}">${t("agendarVisita")}</a>

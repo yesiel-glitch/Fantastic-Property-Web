@@ -41,7 +41,7 @@ Todo se hace en **un solo archivo**: `datos/propiedades.js`. No hay que tocar na
     // Opcionales (útiles en renta). Si no aplican, bórralos.
     incluye: { es: ["Agua", "Luz"], en: ["Water", "Electricity"] },
     requisitos: { es: ["ID vigente", "Evidencia de ingresos"], en: ["Valid ID", "Proof of income"] },
-    nota: { es: "Se requiere fianza.", en: "Security deposit required." },
+    nota: { es: "🔐 Se requiere fianza.", en: "🔐 Security deposit required." },
     fotos: ["fotos/humacao/01-fachada.jpg", "fotos/humacao/02-sala.jpg"],   // la primera es la portada
   },
 ```
