@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propiedades | Fantastic Property</title>
+  <link rel="icon" href="fotos/logo.jpeg">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-pagina="propiedades">
+  <header id="encabezado"></header>
+
+  <main>
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <h1 data-t="propiedades"></h1>
+        <p data-t="listadoSub"></p>
+      </div>
+    </section>
+
+    <section class="seccion" style="padding-top:2.5rem">
+      <div class="contenedor listado">
+        <aside class="filtros" id="filtros">
+          <h3 data-t="filtros"></h3>
+          <div class="campo"><span class="campo" data-t="operacion"></span>
+            <div class="segmento" id="f-op"></div>
+          </div>
+          <label class="campo"><span data-t="tipo"></span><select id="f-tipo"></select></label>
+          <label class="campo"><span data-t="pueblo"></span><select id="f-pueblo"></select></label>
+          <div class="dos-col">
+            <label class="campo"><span data-t="precioMin"></span><input id="f-min" type="number" min="0" step="1000" inputmode="numeric" placeholder="$"></label>
+            <label class="campo"><span data-t="precioMax"></span><input id="f-max" type="number" min="0" step="1000" inputmode="numeric" placeholder="$"></label>
+          </div>
+          <label class="campo"><span data-t="habitaciones"></span>
+            <select id="f-hab"><option value="0"></option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+          </label>
+          <label class="casilla"><input type="checkbox" id="f-repo"> <span data-t="soloReposeidas"></span></label>
+          <label class="casilla"><input type="checkbox" id="f-inv"> <span data-t="soloInversion"></span></label>
+          <button class="btn btn-secundario" id="f-limpiar" type="button" data-t="limpiar"></button>
+          <div class="aviso-reposeidas" id="aviso-repo"></div>
+        </aside>
+
+        <div>
+          <div class="seccion-cabeza" style="margin-bottom:1rem; align-items:center">
+            <p class="resultado-cuenta" id="cuenta" style="margin:0"></p>
+            <label class="campo" style="flex-direction:row; align-items:center; gap:.5rem"><span data-t="ordenar"></span>
+              <select id="f-orden" style="width:auto"></select>
+            </label>
+          </div>
+          <div class="rejilla" id="lista"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie"></footer>
+
+  <script src="datos/negocio.js"></script>
+  <script src="datos/propiedades.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Estado de los filtros (se toma de la dirección si vienes del buscador de inicio)
+    const url = new URLSearchParams(location.search);
+    const F = { op: url.get("op") || "", tipo: url.get("tipo") || "", pueblo: url.get("pueblo") || "", min: "", max: "", hab: "0", repo: false, inv: false, orden: "destacadas" };
+
+    function filtrar() {
+      const { propiedades } = Sitio;
+      let r = propiedades.filter((p) =>
+        (!F.op || p.operacion === F.op) &&
+        (!F.tipo || p.tipo === F.tipo) &&
+        (!F.pueblo || p.pueblo === F.pueblo) &&
+        (!F.min || p.precio >= +F.min) &&
+        (!F.max || p.precio <= +F.max) &&
+        ((p.habitaciones || 0) >= +F.hab) &&
+        (!F.repo || p.reposeida) &&
+        (!F.inv || p.inversion)
+      );
+      if (F.orden === "asc") r.sort((a, b) => a.precio - b.precio);
+      else if (F.orden === "desc") r.sort((a, b) => b.precio - a.precio);
+      else r.sort((a, b) => (b.destacada ? 1 : 0) - (a.destacada ? 1 : 0));
+      return r;
+    }
+
+    function pintarLista() {
+      const { t, tarjeta } = Sitio;
+      const r = filtrar();
+      document.getElementById("cuenta").textContent = r.length === 1 ? t("resultado1") : t("resultados").replace("{n}", r.length);
+      document.getElementById("lista").innerHTML = r.length ? r.map(tarjeta).join("") : `<div class="vacio" style="grid-column:1/-1">${t("sinResultados")}</div>`;
+    }
+
+    window.pintarPagina = function () {
+      const { t, propiedades, negocio, esc } = Sitio;
+      const opciones = (id, lista, valor) => {
+        const el = document.getElementById(id);
+        el.innerHTML = lista.map(([v, txt]) => `<option value="${esc(v)}">${esc(txt)}</option>`).join("");
+        el.value = valor;
+      };
+      // Operación (botones)
+      const seg = document.getElementById("f-op");
+      seg.innerHTML = [["", t("todas")], ["venta", t("venta")], ["renta", t("renta")]]
+        .map(([v, txt]) => `<button type="button" data-v="${v}" class="${F.op === v ? "activo" : ""}">${txt}</button>`).join("");
+      seg.querySelectorAll("button").forEach((b) => (b.onclick = () => { F.op = b.dataset.v; pintarPagina(); }));
+
+      opciones("f-tipo", [["", t("cualquiera")], ...[...new Set(propiedades.map((p) => p.tipo))].map((x) => [x, t(x)])], F.tipo);
+      opciones("f-pueblo", [["", t("cualquiera")], ...[...new Set(propiedades.map((p) => p.pueblo))].sort().map((x) => [x, x])], F.pueblo);
+      opciones("f-orden", [["destacadas", t("recientes")], ["asc", t("precioAsc")], ["desc", t("precioDesc")]], F.orden);
+      document.querySelector("#f-hab option[value='0']").textContent = t("cualquiera");
+
+      document.getElementById("aviso-repo").innerHTML = negocio.enlaceReposeidas
+        ? `<span>${t("reposeidasTexto")}</span><a class="btn btn-dorado" href="${esc(negocio.enlaceReposeidas)}" target="_blank" rel="noopener">${t("verReposeidas")}</a>`
+        : "";
+      if (!negocio.enlaceReposeidas) document.getElementById("aviso-repo").style.display = "none";
+      pintarLista();
+    };
+
+    // Conectar los filtros una sola vez
+    document.addEventListener("DOMContentLoaded", () => {
+      const conectar = (id, clave, prop = "value", evento = "input") =>
+        document.getElementById(id).addEventListener(evento, (e) => { F[clave] = e.target[prop]; pintarLista(); });
+      conectar("f-tipo", "tipo", "value", "change");
+      conectar("f-pueblo", "pueblo", "value", "change");
+      conectar("f-min", "min");
+      conectar("f-max", "max");
+      conectar("f-hab", "hab", "value", "change");
+      conectar("f-repo", "repo", "checked", "change");
+      conectar("f-inv", "inv", "checked", "change");
+      conectar("f-orden", "orden", "value", "change");
+      document.getElementById("f-limpiar").onclick = () => {
+        Object.assign(F, { op: "", tipo: "", pueblo: "", min: "", max: "", hab: "0", repo: false, inv: false });
+        ["f-min", "f-max"].forEach((id) => (document.getElementById(id).value = ""));
+        document.getElementById("f-hab").value = "0";
+        document.getElementById("f-repo").checked = false;
+        document.getElementById("f-inv").checked = false;
+        history.replaceState(null, "", "propiedades.html");
+        pintarPagina();
+      };
+    });
+  </script>
+</body>
+</html>

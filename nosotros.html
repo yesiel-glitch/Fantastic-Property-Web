@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre nosotros | Fantastic Property</title>
+  <link rel="icon" href="fotos/logo.jpeg">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-pagina="nosotros">
+  <header id="encabezado"></header>
+
+  <main>
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <h1 data-t="nosotrosTitulo"></h1>
+        <p data-t="nosotrosSub"></p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:3rem; align-items:center">
+        <div>
+          <span class="etiqueta-sup" data-t="nuestraHistoria"></span>
+          <p id="historia" style="font-size:1.1rem"></p>
+          <a class="btn btn-primario" href="contacto.html" data-t="agendar"></a>
+        </div>
+        <img id="logo-grande" alt="" style="width:100%; max-width:520px; justify-self:center">
+      </div>
+    </section>
+
+    <section class="seccion alt">
+      <div class="contenedor">
+        <h2 data-t="equipo" style="margin-bottom:2rem"></h2>
+        <div class="equipo" id="equipo"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie"></footer>
+
+  <script src="datos/negocio.js"></script>
+  <script src="datos/propiedades.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.pintarPagina = function () {
+      const { tx, esc, negocio } = Sitio;
+      document.getElementById("historia").textContent = tx(negocio.sobreNosotros);
+      const logo = document.getElementById("logo-grande");
+      if (negocio.logo) { logo.src = negocio.logo; logo.alt = negocio.nombre; } else logo.remove();
+      document.getElementById("equipo").innerHTML = (negocio.equipo || []).map((m) => {
+        const iniciales = m.nombre.split(/\s+/).slice(0, 2).map((w) => w[0]).join("");
+        return `<div class="persona">
+          <div class="avatar">${m.foto ? `<img src="${esc(m.foto)}" alt="${esc(m.nombre)}">` : esc(iniciales)}</div>
+          <h3 style="margin-bottom:.2rem">${esc(m.nombre)}</h3>
+          <span>${esc(tx(m.puesto))}</span>
+        </div>`;
+      }).join("");
+    };
+  </script>
+</body>
+</html>

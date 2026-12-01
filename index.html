@@ -1,45 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <div class="main">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fantastic Property</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fantastic Property | Bienes Raíces e Inversiones en Puerto Rico</title>
+  <meta name="description" content="Propiedades en venta y renta en el Área Este y Metro de Puerto Rico. Corredora licenciada Xiomara Rosado, Lic. C-19844.">
+  <link rel="icon" href="fotos/logo.jpeg">
+  <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
-<body>
-    <img src="Imagenes/logo.jpeg" alt="Logo de Fantastic Property" class="logo">
-    <br>
-    <div class="barra-de-navegacion">
-        <nav>
-            <a href="Index.html">Inicio</a>
-            <a href="propiedades-en-venta.html">Propiedades en venta</a>
-            <a href="servicios.html">Servicios</a>
-            <a href="contactanos.html">Contactanos</a>
-            <a href="sobre-nosotros.html">Sobre nosotros</a>
-        </nav>
-    </div>
-    <br>
-    <h1><legend>Bienvenido a Fantastic Property</legend></h1>
-    <br>
-    <br>
-    <div class="p1">
-        <p>Si esta buscando servicios de handyman, propiedades en venta o renta as venido al lugar correcto.
-            si quieres remodelar tu casa o negocio, Fantastic Property es la mejor opcion para ti.
-        </p>
-        <div class="link">
-        Si quieres mas informacion visita: <a href="https://www.facebook.com/share/1HEdCHQNML/">Fantastic Property</a>
+<body data-pagina="inicio">
+  <header id="encabezado"></header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="contenedor">
+        <span class="insignia" data-t="heroBadge"></span>
+        <h1 data-t="heroTitulo"></h1>
+        <p class="lead" data-t="heroTexto"></p>
+
+        <form class="buscador" action="propiedades.html">
+          <label class="campo"><span data-t="operacion"></span>
+            <select name="op" id="b-op"></select>
+          </label>
+          <label class="campo"><span data-t="tipo"></span>
+            <select name="tipo" id="b-tipo"></select>
+          </label>
+          <label class="campo"><span data-t="pueblo"></span>
+            <select name="pueblo" id="b-pueblo"></select>
+          </label>
+          <button class="btn btn-primario" type="submit" data-t="buscar" style="align-self:end"></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion-cabeza">
+          <div>
+            <h2 data-t="destacadas"></h2>
+            <p data-t="destacadasSub"></p>
+          </div>
+          <a class="btn btn-secundario" href="propiedades.html" data-t="verTodas"></a>
         </div>
-    </div>
-    <h2><strong>Descripcion:</strong></h2>
-    <div class="p2">
-        <p>Contamos con un equipo de profesionales capacitados para ofrecer los mejores servicios de remodelación y handyman en la región.
-    Fantastic Property es una empresa que se dedica a remodelar casas y negocios, ademas de ofrecer servicios de handyman y propiedades en venta o renta.</p>
-            
+        <div class="rejilla" id="destacadas"></div>
+      </div>
+    </section>
+
+    <section class="seccion alt">
+      <div class="contenedor">
+        <h2 data-t="porQue" style="margin-bottom:2rem"></h2>
+        <div class="ventajas">
+          <div class="ventaja"><div class="icono">🏅</div><h3 data-t="v1t"></h3><p data-t="v1"></p></div>
+          <div class="ventaja"><div class="icono">📍</div><h3 data-t="v2t"></h3><p data-t="v2"></p></div>
+          <div class="ventaja"><div class="icono">📈</div><h3 data-t="v3t"></h3><p data-t="v3"></p></div>
+          <div class="ventaja"><div class="icono">💬</div><h3 data-t="v4t"></h3><p data-t="v4"></p></div>
         </div>
-        <footer>
-            <p>&copy; 2026 Fantastic Property. Todos los derechos reservados.</p>
-        </footer>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="franja">
+          <div>
+            <h2 data-t="franjaTitulo"></h2>
+            <p data-t="franjaTexto"></p>
+          </div>
+          <a class="btn btn-dorado" id="franja-wa" target="_blank" rel="noopener" data-t="hablemos"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie"></footer>
+
+  <script src="datos/negocio.js"></script>
+  <script src="datos/propiedades.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.pintarPagina = function () {
+      const { t, tarjeta, propiedades, negocio, enlaceWhatsApp, esc } = Sitio;
+      if (negocio.fondo) document.getElementById("hero").style.backgroundImage = `url('${negocio.fondo}')`;
+
+      const opciones = (sel, lista) => {
+        const el = document.getElementById(sel);
+        el.innerHTML = `<option value="">${t("cualquiera")}</option>` + lista.map(([v, txt]) => `<option value="${esc(v)}">${esc(txt)}</option>`).join("");
+      };
+      opciones("b-op", [["venta", t("venta")], ["renta", t("renta")]]);
+      const tipos = [...new Set(propiedades.map((p) => p.tipo))];
+      opciones("b-tipo", tipos.map((x) => [x, t(x)]));
+      const pueblos = [...new Set(propiedades.map((p) => p.pueblo))].sort();
+      opciones("b-pueblo", pueblos.map((x) => [x, x]));
+
+      let dest = propiedades.filter((p) => p.destacada);
+      if (!dest.length) dest = propiedades.slice(0, 3);
+      document.getElementById("destacadas").innerHTML = dest.map(tarjeta).join("");
+      document.getElementById("franja-wa").href = enlaceWhatsApp(t("msgGeneral"));
+    };
+  </script>
 </body>
 </html>
-</div>
