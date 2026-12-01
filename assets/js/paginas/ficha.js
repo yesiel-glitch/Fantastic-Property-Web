@@ -71,6 +71,7 @@ window.pintarPagina = function () {
         <div class="ficha-datos">${datos.map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join("")}</div>
         <h2 style="font-size:1.3rem">${t("descripcion")}</h2>
         <p>${esc(tx(p.descripcion))}</p>
+        ${(p.unidadesDetalle || []).map((u) => bloque(esc(tx(u.titulo)), tx(u.lista) || [])).join("")}
         ${bloque(t("caracteristicas"), caracteristicas)}
         ${bloque(t("incluye"), incluye)}
         ${bloque(t("requisitos"), requisitos, "lista-check lista-requisitos")}

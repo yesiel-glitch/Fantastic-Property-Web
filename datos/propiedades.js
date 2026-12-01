@@ -23,6 +23,8 @@
 //   requisitos     requisitos para rentar o comprar (lista)                (opcional)
 //   nota           aviso corto, ej. "Se requiere fianza."                   (opcional)
 //   terrenoM2      tamaño del terreno en metros cuadrados; se muestra en m² y p²   (opcional)
+//   unidadesDetalle  (multifamiliares) una sección por unidad en la ficha:
+//                  [{ titulo: { es, en }, lista: { es: [...], en: [...] } }, ...]   (opcional)
 //   aviso          aviso destacado en la tarjeta y la ficha, ej. "No se podrá mostrar
 //                  hasta nuevo aviso". Para quitarlo, borra la línea.          (opcional)
 // ============================================================
@@ -237,6 +239,51 @@ window.PROPIEDADES = [
       "fotos/universal-plaza-trujillo-alto/07-cuarto-adicional.webp",
       "fotos/universal-plaza-trujillo-alto/08-bano.webp",
       "fotos/universal-plaza-trujillo-alto/09-area-lavadora.webp",
+    ],
+  },
+  {
+    id: "multifamiliar-villa-del-caney-trujillo-alto",
+    operacion: "venta",
+    tipo: "multifamiliar",
+    inversion: true,
+    destacada: true,
+    precio: 300000,
+    pueblo: "Trujillo Alto",
+    sector: "Urb. Villa del Caney",
+    habitaciones: 6,
+    banos: 3,
+    estacionamientos: 2,
+    unidades: 2,
+    area: 0,
+    rentaEstimada: 0,
+    titulo: { es: "Multifamiliar en Villa del Caney, Trujillo Alto", en: "Multifamily home in Villa del Caney, Trujillo Alto" },
+    descripcion: {
+      es: "¡Nueva en el mercado! Excelente oportunidad para vivir en una unidad y generar ingresos con la otra, o como inversión. Dos unidades de 3 habitaciones cada una; la segunda tiene entrada privada. Ideal para inversión o para familias que desean espacio adicional con potencial de renta.",
+      en: "New on the market! A great opportunity to live in one unit and earn income from the other, or as an investment. Two 3-bedroom units; the second one has a private entrance. Ideal for investors or for families who want extra space with rental potential.",
+    },
+    // Una sección por unidad en la ficha
+    unidadesDetalle: [
+      {
+        titulo: { es: "Primera unidad", en: "First unit" },
+        lista: {
+          es: ["3 habitaciones", "2 baños", "Sala", "Comedor", "Cocina", "Balcón", "Marquesina para 2 vehículos"],
+          en: ["3 bedrooms", "2 bathrooms", "Living room", "Dining room", "Kitchen", "Balcony", "Carport for 2 vehicles"],
+        },
+      },
+      {
+        titulo: { es: "Segunda unidad (entrada privada)", en: "Second unit (private entrance)" },
+        lista: {
+          es: ["3 habitaciones", "1 baño", "Sala", "Comedor", "Cocina", "Entrada independiente"],
+          en: ["3 bedrooms", "1 bathroom", "Living room", "Dining room", "Kitchen", "Private entrance"],
+        },
+      },
+    ],
+    caracteristicas: {
+      es: ["1 contador de luz", "1 contador de agua", "Ideal para inversión", "Potencial de renta"],
+      en: ["1 electricity meter", "1 water meter", "Ideal for investment", "Rental potential"],
+    },
+    fotos: [
+      "fotos/villa-del-caney-trujillo-alto/01-fachada.webp",
     ],
   },
 ];
