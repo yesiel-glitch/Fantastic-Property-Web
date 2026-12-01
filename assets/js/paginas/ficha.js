@@ -37,8 +37,15 @@ window.pintarPagina = function () {
 
   const mensaje = t("msgPropiedad", { titulo: tx(p.titulo), precio: precioTexto(p) }) + "\n" + location.href;
   const caracteristicas = tx(p.caracteristicas) || [];
+  const incluye = tx(p.incluye) || [];
+  const requisitos = tx(p.requisitos) || [];
+  const nota = tx(p.nota);
+  // Bloque de lista con título (se omite si la lista está vacía)
+  const bloque = (titulo, lista, clase = "lista-check") => (lista.length
+    ? `<h2 style="font-size:1.3rem; margin-top:1.5rem">${titulo}</h2><ul class="${clase}">${lista.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`
+    : "");
   const similares = propiedades.filter((x) => x.id !== p.id && (x.operacion === p.operacion || x.tipo === p.tipo)).slice(0, 3);
-  const mapa = encodeURIComponent(`${p.pueblo}, Puerto Rico`);
+  const mapa = encodeURIComponent(`${p.sector ? p.sector + ", " : ""}${p.pueblo}, Puerto Rico`);
   const etiquetas = [t(p.operacion), t(p.tipo), p.reposeida ? t("reposeida") : "", p.inversion ? t("inversion") : ""].filter(Boolean).join(" · ");
 
   cont.innerHTML = `
@@ -58,17 +65,20 @@ window.pintarPagina = function () {
       <div>
         <span class="etiqueta-sup">${esc(etiquetas)}</span>
         <h1 style="font-size:clamp(1.6rem,3vw,2.3rem)">${esc(tx(p.titulo))}</h1>
-        <div class="zona">📍 ${esc(p.pueblo)}, Puerto Rico</div>
+        <div class="zona">📍 ${p.sector ? esc(p.sector) + ", " : ""}${esc(p.pueblo)}, Puerto Rico</div>
         <div class="ficha-datos">${datos.map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join("")}</div>
         <h2 style="font-size:1.3rem">${t("descripcion")}</h2>
         <p>${esc(tx(p.descripcion))}</p>
-        ${caracteristicas.length ? `<h2 style="font-size:1.3rem; margin-top:1.5rem">${t("caracteristicas")}</h2>
-          <ul class="lista-check">${caracteristicas.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+        ${bloque(t("caracteristicas"), caracteristicas)}
+        ${bloque(t("incluye"), incluye)}
+        ${bloque(t("requisitos"), requisitos, "lista-check lista-requisitos")}
+        ${nota ? `<p class="aviso-nota">🔐 ${esc(nota)}</p>` : ""}
         <h2 style="font-size:1.3rem; margin-top:1.5rem">${t("ubicacion")}</h2>
         <iframe class="mapa" loading="lazy" title="${t("ubicacion")}" src="https://maps.google.com/maps?q=${mapa}&z=12&output=embed"></iframe>
       </div>
       <aside class="ficha-lateral">
         <div class="precio" style="font-size:1.8rem">${precio(p)}</div>
+        ${nota ? `<p class="nota" style="margin:0">🔐 ${esc(nota)}</p>` : ""}
         <p class="nota">${t("agendarTexto")}</p>
         <a class="btn btn-whatsapp btn-bloque" target="_blank" rel="noopener" href="${enlaceWhatsApp(mensaje)}">${ICONO_WA.replace("<svg", '<svg style="width:20px;height:20px;fill:#fff"')} ${t("meInteresa")}</a>
         <a class="btn btn-primario btn-bloque" href="contacto.html?propiedad=${encodeURIComponent(p.id)}">${t("agendarVisita")}</a>

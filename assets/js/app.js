@@ -35,6 +35,7 @@
       verReposeidas: "Ver más reposeídas ↗", reposeidasTexto: "¿Buscas reposeídas? Consulta el listado completo actualizado.",
       habitacionesL: "Habitaciones", banosL: "Baños", estacionamientos: "Estacionamientos", areaL: "Área", unidadesL: "Unidades", rentaEst: "Renta estimada",
       descripcion: "Descripción", caracteristicas: "Características", ubicacion: "Ubicación",
+      incluye: "La renta incluye", requisitos: "Requisitos",
       meInteresa: "Me interesa por WhatsApp", llamar: "Llamar a la oficina", agendarTexto: "Agenda una visita y resuelve tus dudas directamente con la corredora.",
       agendarVisita: "Agendar visita",
       noEncontrada: "No encontramos esta propiedad.", volver: "Volver a propiedades", similares: "También te puede interesar",
@@ -89,6 +90,7 @@
       verReposeidas: "See more bank-owned ↗", reposeidasTexto: "Looking for bank-owned homes? See the full, updated list.",
       habitacionesL: "Bedrooms", banosL: "Bathrooms", estacionamientos: "Parking", areaL: "Area", unidadesL: "Units", rentaEst: "Estimated rent",
       descripcion: "Description", caracteristicas: "Features", ubicacion: "Location",
+      incluye: "Rent includes", requisitos: "Requirements",
       meInteresa: "I'm interested (WhatsApp)", llamar: "Call the office", agendarTexto: "Book a showing and get your questions answered directly by the broker.",
       agendarVisita: "Book a showing",
       noEncontrada: "We couldn't find this property.", volver: "Back to properties", similares: "You may also like",
@@ -177,7 +179,7 @@
         <div class="tarjeta-cuerpo">
           <div class="precio">${precio(p)}</div>
           <h3 style="margin:0">${esc(tx(p.titulo))}</h3>
-          <div class="zona">📍 ${esc(p.pueblo)}, PR</div>
+          <div class="zona">📍 ${p.sector ? esc(p.sector) + ", " : ""}${esc(p.pueblo)}, PR</div>
           <div class="datos">${datosCortos(p)}</div>
         </div>
       </a>`;

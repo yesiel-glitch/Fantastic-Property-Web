@@ -4,10 +4,12 @@ Todo se hace en **un solo archivo**: `datos/propiedades.js`. No hay que tocar na
 
 ## Agregar una propiedad nueva
 
-1. **Fotos:** copia las fotos a la carpeta `fotos/`. Usa nombres cortos, sin espacios ni acentos,
-   por ejemplo `luquillo-1.jpg`, `luquillo-2.jpg`. (Tamaño recomendado: unos 1400 px de ancho, menos de 500 KB cada una.)
+1. **Fotos:** crea una carpeta para la propiedad dentro de `fotos/` (ej. `fotos/humacao/`) y copia
+   ahí las fotos. Usa nombres cortos, sin espacios ni acentos, numerados en el orden en que quieres
+   que salgan: `01-fachada.jpg`, `02-sala.jpg`... (menos de 500 KB cada una).
+   Ejemplo real: `fotos/quintas-fajardo/`.
 2. Abre `datos/propiedades.js` con el Bloc de notas o con VS Code.
-3. Copia un bloque completo, desde `{` hasta `},`, y pégalo justo antes del `];` del final.
+3. Copia el bloque completo de una propiedad, desde `{` hasta `},`, y pégalo justo antes del `];` del final.
 4. Cambia los datos:
 
 ```js
@@ -20,6 +22,7 @@ Todo se hace en **un solo archivo**: `datos/propiedades.js`. No hay que tocar na
     destacada: true,                   // true = sale en la página de inicio
     precio: 285000,                    // sin $ ni comas. En renta: precio por mes. 0 = "Consultar precio"
     pueblo: "Humacao",
+    sector: "Urb. Palmas del Mar",     // urbanización o barrio (opcional)
     habitaciones: 3,
     banos: 2,
     estacionamientos: 2,
@@ -35,7 +38,11 @@ Todo se hace en **un solo archivo**: `datos/propiedades.js`. No hay que tocar na
       es: ["Marquesina doble", "Patio"],
       en: ["Double carport", "Yard"],
     },
-    fotos: ["fotos/humacao-1.jpg", "fotos/humacao-2.jpg"],   // la primera es la portada
+    // Opcionales (útiles en renta). Si no aplican, bórralos.
+    incluye: { es: ["Agua", "Luz"], en: ["Water", "Electricity"] },
+    requisitos: { es: ["ID vigente", "Evidencia de ingresos"], en: ["Valid ID", "Proof of income"] },
+    nota: { es: "Se requiere fianza.", en: "Security deposit required." },
+    fotos: ["fotos/humacao/01-fachada.jpg", "fotos/humacao/02-sala.jpg"],   // la primera es la portada
   },
 ```
 
