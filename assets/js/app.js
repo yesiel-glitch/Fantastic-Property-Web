@@ -14,7 +14,7 @@
       venta: "Venta", renta: "Renta", todas: "Todas", mes: "/mes", consultar: "Consultar precio",
       casa: "Casa", apartamento: "Apartamento", multifamiliar: "Multifamiliar", comercial: "Comercial", terreno: "Terreno",
       reposeida: "Reposeída", inversion: "Inversión",
-      hab: "hab.", banos: "baños", unid: "unid.", estac: "estac.",
+      hab: "hab.", bano: "baño", banos: "baños", unid: "unid.", estac: "estac.",
       operacion: "Operación", tipo: "Tipo", pueblo: "Pueblo", cualquiera: "Cualquiera",
       buscar: "Buscar", heroBadge: "Inventario 100% verificado • Área Este y Metro",
       heroTitulo: "Encuentra tu próxima propiedad o inversión en Puerto Rico",
@@ -35,7 +35,7 @@
       verReposeidas: "Ver más reposeídas ↗", reposeidasTexto: "¿Buscas reposeídas? Consulta el listado completo actualizado.",
       habitacionesL: "Habitaciones", banosL: "Baños", estacionamientos: "Estacionamientos", areaL: "Área", unidadesL: "Unidades", rentaEst: "Renta estimada",
       descripcion: "Descripción", caracteristicas: "Características", ubicacion: "Ubicación",
-      incluye: "La renta incluye", requisitos: "Requisitos",
+      incluye: "La renta incluye", requisitos: "Requisitos", terrenoL: "Terreno",
       meInteresa: "Me interesa por WhatsApp", llamar: "Llamar a la oficina", agendarTexto: "Agenda una visita y resuelve tus dudas directamente con la corredora.",
       agendarVisita: "Agendar visita",
       noEncontrada: "No encontramos esta propiedad.", volver: "Volver a propiedades", similares: "También te puede interesar",
@@ -69,7 +69,7 @@
       venta: "For sale", renta: "For rent", todas: "All", mes: "/mo", consultar: "Price on request",
       casa: "House", apartamento: "Apartment", multifamiliar: "Multifamily", comercial: "Commercial", terreno: "Land",
       reposeida: "Bank-owned", inversion: "Investment",
-      hab: "bd", banos: "ba", unid: "units", estac: "parking",
+      hab: "bd", bano: "ba", banos: "ba", unid: "units", estac: "parking",
       operacion: "Listing", tipo: "Type", pueblo: "Town", cualquiera: "Any",
       buscar: "Search", heroBadge: "100% verified listings • East & Metro areas",
       heroTitulo: "Find your next home or investment in Puerto Rico",
@@ -90,7 +90,7 @@
       verReposeidas: "See more bank-owned ↗", reposeidasTexto: "Looking for bank-owned homes? See the full, updated list.",
       habitacionesL: "Bedrooms", banosL: "Bathrooms", estacionamientos: "Parking", areaL: "Area", unidadesL: "Units", rentaEst: "Estimated rent",
       descripcion: "Description", caracteristicas: "Features", ubicacion: "Location",
-      incluye: "Rent includes", requisitos: "Requirements",
+      incluye: "Rent includes", requisitos: "Requirements", terrenoL: "Lot",
       meInteresa: "I'm interested (WhatsApp)", llamar: "Call the office", agendarTexto: "Book a showing and get your questions answered directly by the broker.",
       agendarVisita: "Book a showing",
       noEncontrada: "We couldn't find this property.", volver: "Back to properties", similares: "You may also like",
@@ -154,13 +154,17 @@
   );
   const img = (src, alt, extra = "") => `<img src="${esc(src || FOTO_RESPALDO)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${FOTO_RESPALDO}'" ${extra}>`;
 
+  // Terreno en las dos medidas: "2,000 m² (21,528 p²)"   (1 m² = 10.7639 p²)
+  const terrenoTexto = (p) => (p.terrenoM2 ? `${numero(p.terrenoM2)} m² (${numero(Math.round(p.terrenoM2 * 10.7639))} p²)` : "");
+
   // Datos cortos de una propiedad (hab., baños, área...)
   function datosCortos(p) {
     const d = [];
     if (p.unidades) d.push(`<span><strong>${p.unidades}</strong> ${t("unid")}</span>`);
     if (p.habitaciones) d.push(`<span><strong>${p.habitaciones}</strong> ${t("hab")}</span>`);
-    if (p.banos) d.push(`<span><strong>${p.banos}</strong> ${t("banos")}</span>`);
+    if (p.banos) d.push(`<span><strong>${p.banos}</strong> ${p.banos === 1 ? t("bano") : t("banos")}</span>`);
     if (p.area) d.push(`<span><strong>${numero(p.area)}</strong> ${N.unidadArea}</span>`);
+    else if (p.terrenoM2) d.push(`<span><strong>${numero(p.terrenoM2)}</strong> m²</span>`);
     else if (p.estacionamientos) d.push(`<span><strong>${p.estacionamientos}</strong> ${t("estac")}</span>`);
     return d.join("");
   }
@@ -181,6 +185,7 @@
           <h3 style="margin:0">${esc(tx(p.titulo))}</h3>
           <div class="zona">📍 ${p.sector ? esc(p.sector) + ", " : ""}${esc(p.pueblo)}, PR</div>
           <div class="datos">${datosCortos(p)}</div>
+          ${p.aviso ? `<div class="aviso-tarjeta">⚠️ ${esc(tx(p.aviso))}</div>` : ""}
         </div>
       </a>`;
   }
@@ -291,7 +296,7 @@
   }
 
   // Lo que usan las páginas
-  window.Sitio = { t, tx, esc, precio, precioTexto, numero, tarjeta, img, tel, enlaceWhatsApp, ICONO_WA, propiedades: P, negocio: N, idioma: () => idioma };
+  window.Sitio = { t, tx, esc, precio, precioTexto, numero, terrenoTexto, tarjeta, img, tel, enlaceWhatsApp, ICONO_WA, propiedades: P, negocio: N, idioma: () => idioma };
 
   document.addEventListener("DOMContentLoaded", pintarTodo);
 })();

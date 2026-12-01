@@ -32,6 +32,7 @@ window.pintarPagina = function () {
     [t("banosL"), p.banos],
     [t("estacionamientos"), p.estacionamientos],
     [t("areaL"), p.area ? `${numero(p.area)} ${negocio.unidadArea}` : 0],
+    [t("terrenoL"), Sitio.terrenoTexto(p)],
     [t("rentaEst"), p.rentaEstimada ? `$${numero(p.rentaEstimada)}${t("mes")}` : 0],
   ].filter(([, v]) => v);
 
@@ -63,6 +64,7 @@ window.pintarPagina = function () {
 
     <div class="ficha">
       <div>
+        ${p.aviso ? `<div class="aviso-ficha">⚠️ ${esc(tx(p.aviso))}</div>` : ""}
         <span class="etiqueta-sup">${esc(etiquetas)}</span>
         <h1 style="font-size:clamp(1.6rem,3vw,2.3rem)">${esc(tx(p.titulo))}</h1>
         <div class="zona">📍 ${p.sector ? esc(p.sector) + ", " : ""}${esc(p.pueblo)}, Puerto Rico</div>

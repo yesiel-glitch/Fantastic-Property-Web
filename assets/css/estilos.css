@@ -151,6 +151,9 @@ textarea { min-height: 130px; resize: vertical; }
 .galeria-principal { background: #1e2a30; }
 .galeria-principal img { width: 100%; height: 100%; object-fit: contain; }
 .lista-requisitos li::before { content: "•"; }
+/* Aviso destacado de una propiedad (campo "aviso" en datos/propiedades.js) */
+.aviso-tarjeta { margin-top: .7rem; padding: .5rem .7rem; border-radius: 10px; background: #fdecea; color: #a12a1f; font-size: .85rem; font-weight: 600; }
+.aviso-ficha { margin-bottom: 1rem; padding: .9rem 1.1rem; border-radius: 12px; background: #fdecea; border: 1px solid #f5c2bc; color: #a12a1f; font-weight: 700; }
 .aviso-nota { margin-top: 1rem; padding: .8rem 1rem; border-radius: 12px; background: #fff8e1; border: 1px solid #f6df9c; font-weight: 600; }
 .galeria-flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 1.3rem; cursor: pointer; box-shadow: var(--sombra); }
 .galeria-flecha.izq { left: 1rem; } .galeria-flecha.der { right: 1rem; }

@@ -22,6 +22,9 @@
 //   incluye        lo que incluye la renta (lista)                          (opcional)
 //   requisitos     requisitos para rentar o comprar (lista)                (opcional)
 //   nota           aviso corto, ej. "Se requiere fianza."                   (opcional)
+//   terrenoM2      tamaño del terreno en metros cuadrados; se muestra en m² y p²   (opcional)
+//   aviso          aviso destacado en la tarjeta y la ficha, ej. "No se podrá mostrar
+//                  hasta nuevo aviso". Para quitarlo, borra la línea.          (opcional)
 // ============================================================
 window.PROPIEDADES = [
   {
@@ -68,6 +71,45 @@ window.PROPIEDADES = [
       "fotos/quintas-fajardo/09-habitacion-3.webp",
       "fotos/quintas-fajardo/10-laundry.webp",
       "fotos/quintas-fajardo/11-pasillo.webp",
+    ],
+  },
+  {
+    id: "casa-trujillo-alto",
+    operacion: "venta",
+    tipo: "casa",
+    destacada: true,
+    precio: 180000,
+    pueblo: "Trujillo Alto",
+    habitaciones: 3,
+    banos: 1,
+    estacionamientos: 0,
+    unidades: 0,
+    area: 0,
+    terrenoM2: 2000,
+    rentaEstimada: 0,
+    aviso: { es: "Esta propiedad no se podrá mostrar hasta nuevo aviso", en: "This property cannot be shown until further notice" },
+    titulo: { es: "Casa con amplio terreno en Trujillo Alto", en: "House with large lot in Trujillo Alto" },
+    descripcion: {
+      es: "Casa de 3 habitaciones y 1 baño en Trujillo Alto, a solo 5 minutos del Expreso 66. Está en un terreno plano de más de 2,000 m² con amplio espacio exterior y excelente potencial.",
+      en: "3-bedroom, 1-bathroom house in Trujillo Alto, just 5 minutes from Highway 66. It sits on a flat lot of more than 2,000 m² with ample outdoor space and excellent potential.",
+    },
+    caracteristicas: {
+      es: ["3 habitaciones", "1 baño", "Terreno plano de más de 2,000 m²", "Amplio espacio exterior", "Excelente potencial", "A 5 minutos del Expreso 66"],
+      en: ["3 bedrooms", "1 bathroom", "Flat lot over 2,000 m²", "Ample outdoor space", "Excellent potential", "5 minutes from Highway 66"],
+    },
+    fotos: [
+      "fotos/trujillo-alto/01-fachada.webp",
+      "fotos/trujillo-alto/02-frente-verja.webp",
+      "fotos/trujillo-alto/03-sala-comedor.webp",
+      "fotos/trujillo-alto/04-cocina.webp",
+      "fotos/trujillo-alto/05-cocina-2.webp",
+      "fotos/trujillo-alto/06-habitacion-1.webp",
+      "fotos/trujillo-alto/07-habitacion-2.webp",
+      "fotos/trujillo-alto/08-habitacion-3.webp",
+      "fotos/trujillo-alto/09-bano.webp",
+      "fotos/trujillo-alto/10-marquesina.webp",
+      "fotos/trujillo-alto/11-terreno.webp",
+      "fotos/trujillo-alto/12-terreno-2.webp",
     ],
   },
 ];
