@@ -439,4 +439,35 @@ window.PROPIEDADES = [
       "fotos/mambiche-blanco-humacao/20-bano-4.webp",
     ],
   },
+  {
+    id: "casa-metropolis-carolina",
+    operacion: "venta",
+    tipo: "casa",
+    destacada: true,
+    precio: 285000,
+    pueblo: "Carolina",
+    sector: "Urb. Metrópolis",
+    habitaciones: 3,
+    banos: 2,
+    estacionamientos: 0,
+    unidades: 0,
+    area: 0,
+    rentaEstimada: 0,
+    avisoFotos: {
+      es: "🖼️ Nota: las imágenes utilizadas en este anuncio han sido optimizadas con herramientas de IA para fines ilustrativos.",
+      en: "🖼️ Note: the images used in this listing have been enhanced with AI tools for illustrative purposes.",
+    },
+    titulo: { es: "Casa remodelada en Urb. Metrópolis, Carolina", en: "Remodeled house in Urb. Metrópolis, Carolina" },
+    descripcion: {
+      es: "¡Nueva en el mercado! Casa completamente remodelada en una excelente zona de Carolina. Cuenta con 3 habitaciones, 2 baños, amplia sala, comedor, cocina, marquesina y un patio ideal para disfrutar en familia o con tus mascotas.",
+      en: "New on the market! Completely remodeled house in a great area of Carolina. It has 3 bedrooms, 2 bathrooms, a spacious living room, dining room, kitchen, carport and a yard ideal for enjoying with family or pets.",
+    },
+    caracteristicas: {
+      es: ["Completamente remodelada", "Amplia sala", "Comedor", "Cocina", "Marquesina", "Patio ideal para familia o mascotas", "Excelente zona"],
+      en: ["Completely remodeled", "Spacious living room", "Dining room", "Kitchen", "Carport", "Yard ideal for family or pets", "Great area"],
+    },
+    fotos: [
+      "fotos/metropolis-carolina/01-fachada.webp",
+    ],
+  },
 ];
