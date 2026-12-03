@@ -33,6 +33,7 @@ window.pintarPagina = function () {
     [t("estacionamientos"), p.estacionamientos],
     [t("areaL"), p.area ? `${numero(p.area)} ${negocio.unidadArea}` : 0],
     [t("terrenoL"), Sitio.terrenoTexto(p)],
+    [t("hoaL"), p.hoa ? `$${numero(p.hoa)}${t("mes")}` : 0],
     [t("rentaEst"), p.rentaEstimada ? `$${numero(p.rentaEstimada)}${t("mes")}` : 0],
   ].filter(([, v]) => v);
 
@@ -75,6 +76,7 @@ window.pintarPagina = function () {
         <p>${esc(tx(p.descripcion))}</p>
         ${(p.unidadesDetalle || []).map((u) => bloque(esc(tx(u.titulo)), tx(u.lista) || [])).join("")}
         ${bloque(t("caracteristicas"), caracteristicas)}
+        ${bloque(t("amenidades"), tx(p.amenidades) || [])}
         ${bloque(t("incluye"), incluye)}
         ${bloque(t("requisitos"), requisitos, "lista-check lista-requisitos")}
         ${nota ? `<p class="aviso-nota">${esc(nota)}</p>` : ""}

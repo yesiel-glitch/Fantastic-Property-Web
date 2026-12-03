@@ -27,6 +27,8 @@
 //                  [{ titulo: { es, en }, lista: { es: [...], en: [...] } }, ...]   (opcional)
 //   precioNota     texto junto al precio, ej. { es: "Negociable", en: "Negotiable" }   (opcional)
 //   avisoFotos     aviso amarillo bajo la galería, ej. que hay renders o fotos editadas (opcional)
+//   hoa            cuota de mantenimiento mensual (número), sale en los datos de la ficha  (opcional)
+//   amenidades     amenidades del complejo: { es: [...], en: [...] }       (opcional)
 //   aviso          aviso destacado en la tarjeta y la ficha, ej. "No se podrá mostrar
 //                  hasta nuevo aviso". Para quitarlo, borra la línea.          (opcional)
 // ============================================================
@@ -468,6 +470,39 @@ window.PROPIEDADES = [
     },
     fotos: [
       "fotos/metropolis-carolina/01-fachada.webp",
+    ],
+  },
+  {
+    id: "apartamento-plaza-del-este-canovanas",
+    operacion: "venta",
+    tipo: "apartamento",
+    destacada: true,
+    precio: 205000,
+    hoa: 75,
+    pueblo: "Canóvanas",
+    sector: "Plaza del Este",
+    habitaciones: 3,
+    banos: 2,
+    estacionamientos: 0,
+    unidades: 0,
+    area: 0,
+    rentaEstimada: 0,
+    titulo: { es: "Apartamento en venta en Plaza del Este, Canóvanas", en: "Apartment for sale at Plaza del Este, Canóvanas" },
+    descripcion: {
+      es: "Hermoso apartamento en el complejo Plaza del Este en Canóvanas, ideal para familias o como inversión. Cuenta con 3 habitaciones, 2 baños, sala, cocina y comedor, en un complejo con piscina, gazebo y área de juegos para niños. Excelente ubicación. HOA de $75 mensuales.",
+      en: "Beautiful apartment in the Plaza del Este complex in Canóvanas, ideal for families or as an investment. It has 3 bedrooms, 2 bathrooms, living room, kitchen and dining room, in a complex with a pool, gazebo and kids' playground. Great location. HOA of $75 per month.",
+    },
+    caracteristicas: {
+      es: ["Sala", "Cocina", "Comedor", "Ideal para familias o inversión", "Excelente ubicación"],
+      en: ["Living room", "Kitchen", "Dining room", "Ideal for families or investment", "Great location"],
+    },
+    amenidades: {
+      es: ["Piscina", "Gazebo para actividades", "Área de juegos para niños", "Ambiente tranquilo y familiar"],
+      en: ["Pool", "Gazebo for events", "Kids' playground", "Quiet, family-friendly atmosphere"],
+    },
+    fotos: [
+      "fotos/plaza-del-este-canovanas/01-complejo.webp",
+      "fotos/plaza-del-este-canovanas/02-piscina.webp",
     ],
   },
 ];
