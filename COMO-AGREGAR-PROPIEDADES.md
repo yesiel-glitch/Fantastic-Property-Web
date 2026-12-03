@@ -1,67 +1,40 @@
-# Cómo agregar o cambiar propiedades
+# Cómo agregar, cambiar o quitar una propiedad
 
-Todo se hace en **un solo archivo**: `datos/propiedades.js`. No hay que tocar nada más.
+Cada propiedad vive en **tres lugares** del sitio. Todos son HTML normal.
+
+| Lugar | Qué es |
+|---|---|
+| `propiedades/<nombre>.html` | La página de la propiedad: galería, datos, descripción, requisitos y mapa |
+| `propiedades.html` | Su **tarjeta** (`<article class="tarjeta">`) y su **fila** en la tabla de resumen |
+| `index.html` | Su tarjeta en «Propiedades recientes» (solo las 6 más nuevas) |
 
 ## Agregar una propiedad nueva
 
-1. **Fotos:** crea una carpeta para la propiedad dentro de `fotos/` (ej. `fotos/humacao/`) y copia
-   ahí las fotos. Usa nombres cortos, sin espacios ni acentos, numerados en el orden en que quieres
-   que salgan: `01-fachada.jpg`, `02-sala.jpg`... (menos de 500 KB cada una).
-   Ejemplo real: `fotos/quintas-fajardo/`.
-2. Abre `datos/propiedades.js` con el Bloc de notas o con VS Code.
-3. Copia el bloque completo de una propiedad, desde `{` hasta `},`, y pégalo justo antes del `];` del final.
-4. Cambia los datos:
+1. **Fotos:** crea una carpeta en `fotos/` (ej. `fotos/humacao-playa/`) y copia ahí las fotos,
+   numeradas en el orden en que quieres que salgan: `01-fachada.webp`, `02-sala.webp`...
+2. **Página:** copia una página parecida de la carpeta `propiedades/` (una casa en renta si es una
+   casa en renta, etc.), cámbiale el nombre (ej. `casa-humacao-playa.html`) y cambia dentro:
+   - `<title>` y `<meta name="description">`
+   - el título `<h1>`, la ubicación, el precio y los datos (`<dl class="ficha-datos">`)
+   - la descripción y las listas (características, requisitos, etc.)
+   - las rutas de las fotos en la galería y en las miniaturas, con sus `alt` y `title`
+   - el mensaje del botón de WhatsApp y el lugar del mapa
+   Cada texto está dos veces: `lang="es"` (español) y `lang="en"` (inglés).
+3. **Tarjeta:** en `propiedades.html`, copia un `<article class="tarjeta">` dentro de
+   `<div class="rejilla" id="lista">` y cambia sus datos. **Importante:** los atributos `data-*`
+   (`data-operacion`, `data-tipo`, `data-pueblo`, `data-precio`, `data-habitaciones`...) son los
+   que usan los filtros; deben coincidir con la propiedad.
+4. **Tabla:** en la misma página, añade una fila `<tr>` en la tabla de resumen y actualiza el total
+   del `<tfoot>`.
+5. **Inicio (opcional):** pon la tarjeta en «Propiedades recientes» de `index.html`.
+6. **Validar:** pasa la página nueva por <https://validator.w3.org/>.
 
-```js
-  {
-    id: "casa-humacao-playa",          // único, sin espacios ni acentos
-    operacion: "venta",                // "venta" o "renta"
-    tipo: "casa",                      // casa, apartamento, multifamiliar, comercial, terreno
-    reposeida: false,                  // true si es reposeída
-    inversion: false,                  // true si es para inversión
-    destacada: true,                   // true = sale en la página de inicio
-    precio: 285000,                    // sin $ ni comas. En renta: precio por mes. 0 = "Consultar precio"
-    pueblo: "Humacao",
-    sector: "Urb. Palmas del Mar",     // urbanización o barrio (opcional)
-    habitaciones: 3,
-    banos: 2,
-    estacionamientos: 2,
-    unidades: 0,                       // solo multifamiliares
-    area: 1500,                        // pies cuadrados
-    rentaEstimada: 0,                  // solo inversión
-    titulo: { es: "Casa cerca de la playa en Humacao", en: "House near the beach in Humacao" },
-    descripcion: {
-      es: "Texto en español...",
-      en: "Text in English...",        // si no lo pones, se muestra el español
-    },
-    caracteristicas: {
-      es: ["Marquesina doble", "Patio"],
-      en: ["Double carport", "Yard"],
-    },
-    // Opcionales (útiles en renta). Si no aplican, bórralos.
-    incluye: { es: ["Agua", "Luz"], en: ["Water", "Electricity"] },
-    requisitos: { es: ["ID vigente", "Evidencia de ingresos"], en: ["Valid ID", "Proof of income"] },
-    nota: { es: "🔐 Se requiere fianza.", en: "🔐 Security deposit required." },
-    fotos: ["fotos/humacao/01-fachada.jpg", "fotos/humacao/02-sala.jpg"],   // la primera es la portada
-  },
-```
+## Quitar una propiedad (vendida o rentada)
 
-5. Guarda y recarga la página en el navegador.
+Borra su página de `propiedades/`, su tarjeta y su fila de la tabla en `propiedades.html`
+(y su tarjeta de `index.html` si está ahí). Actualiza el total de la tabla.
 
-## Quitar o marcar como vendida
+## Otros cambios
 
-- **Quitar:** borra su bloque completo `{ ... },`.
-- **Quitarla de la portada:** cambia `destacada: true` por `false`.
-
-## Errores comunes
-
-- Falta una **coma** entre bloques (`},`) o hay **comillas** sin cerrar. Si la página sale sin
-  propiedades, casi siempre es eso.
-- El `id` repetido: cada propiedad debe tener uno distinto.
-- La foto no aparece: revisa que el nombre en `fotos: [...]` sea igual al archivo (mayúsculas incluidas).
-
-## Otros datos
-
-- Teléfonos, WhatsApp, dirección, corredora, redes, texto de "Sobre nosotros": `datos/negocio.js`.
-- Colores: las primeras líneas de `assets/css/estilos.css` (`--marca`, `--dorado`...).
-- Textos fijos de los botones y títulos (en los dos idiomas): `TEXTOS` en `assets/js/app.js`.
+- **Teléfonos, dirección o redes:** están en el encabezado y el pie de cada página.
+- **Colores:** en las primeras líneas de `assets/css/estilos.css` (`--marca`, `--dorado`...).

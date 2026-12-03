@@ -2,80 +2,324 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fantastic Property | Bienes Raíces e Inversiones en Puerto Rico</title>
-  <meta name="description" content="Propiedades en venta y renta en el Área Este y Metro de Puerto Rico. Corredora licenciada Xiomara Rosado, Lic. C-19844.">
+  <meta name="description" content="Casas, apartamentos y multifamiliares en venta y renta en el Área Este y Metro de Puerto Rico. Corredora licenciada Xiomara Rosado, Lic. C-19844.">
+  <meta name="keywords" content="bienes raíces Puerto Rico, casas en venta, apartamentos en renta, Fajardo, Carolina, Trujillo Alto, Caguas">
+  <meta name="author" content="Jesiel Ayala">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030247">
 </head>
-<body data-pagina="inicio">
-  <header id="encabezado"></header>
-
-  <main>
-    <section class="hero" id="hero">
+<body>
+  <!-- ===== Encabezado: logo, título y menú principal ===== -->
+  <header class="sitio-encabezado" id="arriba">
+    <div class="barra-sup">
       <div class="contenedor">
-        <span class="insignia" data-t="heroBadge"></span>
-        <h1 data-t="heroTitulo"></h1>
-        <p class="lead" data-t="heroTexto"></p>
+        <p><span lang="es">Corredora responsable</span><span lang="en">Responsible broker</span>: <strong>Xiomara Rosado, Lic. C-19844</strong></p>
+        <p><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a> · Cel: <a href="tel:7874352631">787-435-2631</a></p>
+      </div>
+    </div>
+    <div class="contenedor encabezado-principal">
+      <a class="marca" href="index.html">
+        <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property: una llave verde con casas azules" title="Fantastic Property" width="123" height="52">
+        <span class="marca-texto">
+          <span class="marca-nombre">Fantastic Property</span>
+          <span class="marca-lema"><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></span>
+        </span>
+      </a>
+      <!-- Menú para celular: la casilla escondida abre y cierra el menú solo con CSS -->
+      <input type="checkbox" id="menu-abierto" class="menu-check">
+      <label for="menu-abierto" class="menu-boton"><span aria-hidden="true">☰</span><span class="solo-lectores">Menú</span></label>
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html" aria-current="page"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+        <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+        <li><a href="nosotros.html"><span lang="es">Nosotros</span><span lang="en">About us</span></a></li>
+        <li><a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-        <form class="buscador" action="propiedades.html">
-          <label class="campo"><span data-t="operacion"></span>
-            <select name="op" id="b-op"></select>
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <!-- Portada con buscador -->
+    <section class="hero" aria-labelledby="titulo-portada">
+      <div class="contenedor">
+        <p class="insignia"><span lang="es">Inventario verificado • Área Este y Metro</span><span lang="en">Verified listings • East &amp; Metro areas</span></p>
+        <h1 id="titulo-portada"><span lang="es">Encuentra tu próxima propiedad o inversión en Puerto Rico</span><span lang="en">Find your next home or investment in Puerto Rico</span></h1>
+        <p class="lead" lang="es">Casas, apartamentos y multifamiliares en venta y renta, con asesoría directa y coordinación rápida de visitas.</p>
+        <p class="lead" lang="en">Houses, apartments and multifamily properties for sale and rent, with direct advice and fast showing coordination.</p>
+        <!-- El buscador envía al listado: propiedades.html?operacion=...&tipo=...&pueblo=... -->
+        <form class="buscador" action="propiedades.html" method="get">
+          <label class="campo"><span lang="es">Operación</span><span lang="en">Listing</span>
+            <select name="operacion">
+              <option value="" data-en="Any">Cualquiera</option>
+              <option value="venta" data-en="For sale">Venta</option>
+              <option value="renta" data-en="For rent">Renta</option>
+            </select>
           </label>
-          <label class="campo"><span data-t="tipo"></span>
-            <select name="tipo" id="b-tipo"></select>
+          <label class="campo"><span lang="es">Tipo</span><span lang="en">Type</span>
+            <select name="tipo">
+              <option value="" data-en="Any">Cualquiera</option>
+              <option value="apartamento" data-en="Apartment">Apartamento</option>
+              <option value="casa" data-en="House">Casa</option>
+              <option value="multifamiliar" data-en="Multifamily">Multifamiliar</option>
+            </select>
           </label>
-          <label class="campo"><span data-t="pueblo"></span>
-            <select name="pueblo" id="b-pueblo"></select>
+          <label class="campo"><span lang="es">Pueblo</span><span lang="en">Town</span>
+            <select name="pueblo">
+              <option value="" data-en="Any">Cualquiera</option>
+              <option value="Caguas">Caguas</option>
+              <option value="Canóvanas">Canóvanas</option>
+              <option value="Carolina">Carolina</option>
+              <option value="Cidra">Cidra</option>
+              <option value="Fajardo">Fajardo</option>
+              <option value="Humacao">Humacao</option>
+              <option value="San Juan">San Juan</option>
+              <option value="Trujillo Alto">Trujillo Alto</option>
+            </select>
           </label>
-          <button class="btn btn-primario" type="submit" data-t="buscar" style="align-self:end"></button>
+          <button class="btn btn-primario" type="submit"><span lang="es">Buscar</span><span lang="en">Search</span></button>
         </form>
       </div>
     </section>
 
-    <section class="seccion">
+    <!-- Bienvenida -->
+    <section class="seccion" aria-labelledby="titulo-bienvenida">
+      <div class="contenedor texto-largo">
+        <span class="etiqueta-sup"><span lang="es">Bienvenidos</span><span lang="en">Welcome</span></span>
+        <h2 id="titulo-bienvenida"><span lang="es">Tu hogar en Puerto Rico empieza aquí</span><span lang="en">Your home in Puerto Rico starts here</span></h2>
+        <p lang="es">Fantastic Property es una corredora de bienes raíces licenciada en Puerto Rico, dirigida por Xiomara Rosado (Lic. C-19844). Desde nuestra oficina en Luquillo atendemos a familias, compradores primerizos e inversionistas que buscan una casa, un apartamento o un edificio multifamiliar en el Área Este y en el Área Metro de la isla. Nuestro trabajo es acompañarte en cada paso: desde la primera llamada hasta el día en que recibes las llaves.</p>
+        <p lang="en">Fantastic Property is a licensed real estate brokerage in Puerto Rico led by Xiomara Rosado (Lic. C-19844). From our office in Luquillo we serve families, first-time buyers and investors looking for a house, an apartment or a multifamily building in the island's East and Metro areas. Our job is to guide you through every step: from the first call to the day you get the keys.</p>
+        <p lang="es">En este sitio encontrarás las propiedades que tenemos disponibles hoy, tanto en venta como en renta. Cada una tiene su propia página con fotos, características, requisitos y un mapa de la zona. Si una te interesa, puedes escribirnos por WhatsApp con un solo clic o pedir una cita desde la página de contacto. Respondemos el mismo día y coordinamos la visita según tu horario.</p>
+        <p lang="en">On this site you'll find the properties we have available today, both for sale and for rent. Each one has its own page with photos, features, requirements and a map of the area. If one catches your eye, message us on WhatsApp with a single click or request an appointment from the contact page. We reply the same day and schedule the showing around your time.</p>
+        <p lang="es">Además de vender y rentar, ofrecemos asesoría para inversionistas, orientación sobre propiedades reposeídas y servicios de remodelación y handyman, para que tu propiedad luzca y funcione como debe.</p>
+        <p lang="en">Besides sales and rentals, we offer advice for investors, guidance on bank-owned properties, and remodeling and handyman services, so your property looks and works the way it should.</p>
+      </div>
+    </section>
+
+    <!-- Propiedades recientes -->
+    <section class="seccion alt" aria-labelledby="titulo-recientes">
       <div class="contenedor">
         <div class="seccion-cabeza">
           <div>
-            <h2 data-t="destacadas"></h2>
-            <p data-t="destacadasSub"></p>
+            <h2 id="titulo-recientes"><span lang="es">Propiedades recientes</span><span lang="en">Latest listings</span></h2>
+            <p lang="es">Las últimas propiedades que hemos publicado.</p>
+            <p lang="en">The latest properties we have listed.</p>
           </div>
-          <a class="btn btn-secundario" href="propiedades.html" data-t="verTodas"></a>
+          <a class="btn btn-secundario" href="propiedades.html"><span lang="es">Ver todas las propiedades</span><span lang="en">See all properties</span></a>
         </div>
-        <div class="rejilla" id="destacadas"></div>
+        <div class="rejilla">
+          <article class="tarjeta" data-operacion="venta" data-tipo="casa" data-pueblo="Cidra" data-precio="329000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="0">
+            <a class="tarjeta-enlace" href="propiedades/casa-rio-abajo-cidra.html">
+              <figure class="tarjeta-foto">
+                <img src="fotos/rio-abajo-cidra/01-fachada.webp" alt="Fachada — Casa remodelada con terraza panorámica en Cidra" title="Casa remodelada con terraza panorámica en Cidra" width="400" height="300" loading="lazy">
+                <figcaption>Foto: Fantastic Property</figcaption>
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                <p class="precio">$329,000</p>
+                <h3><span lang="es">Casa remodelada con terraza panorámica en Cidra</span><span lang="en">Remodeled house with panoramic terrace in Cidra</span></h3>
+                <p class="zona">📍 Bo. Río Abajo, Cidra, PR</p>
+                <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>3</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="tarjeta" data-operacion="venta" data-tipo="apartamento" data-pueblo="Canóvanas" data-precio="205000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="0">
+            <a class="tarjeta-enlace" href="propiedades/apartamento-plaza-del-este-canovanas.html">
+              <figure class="tarjeta-foto">
+                <img src="fotos/plaza-del-este-canovanas/01-complejo.webp" alt="Complejo — Apartamento en venta en Plaza del Este, Canóvanas" title="Apartamento en venta en Plaza del Este, Canóvanas" width="400" height="300" loading="lazy">
+                <figcaption>Foto: Fantastic Property</figcaption>
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                <p class="precio">$205,000</p>
+                <h3><span lang="es">Apartamento en venta en Plaza del Este, Canóvanas</span><span lang="en">Apartment for sale at Plaza del Este, Canóvanas</span></h3>
+                <p class="zona">📍 Plaza del Este, Canóvanas, PR</p>
+                <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="tarjeta" data-operacion="venta" data-tipo="casa" data-pueblo="Carolina" data-precio="285000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="0">
+            <a class="tarjeta-enlace" href="propiedades/casa-metropolis-carolina.html">
+              <figure class="tarjeta-foto">
+                <img src="fotos/metropolis-carolina/01-fachada.webp" alt="Fachada — Casa remodelada en Urb. Metrópolis, Carolina" title="Casa remodelada en Urb. Metrópolis, Carolina" width="400" height="300" loading="lazy">
+                <figcaption>Foto/render: Fantastic Property</figcaption>
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                <p class="precio">$285,000</p>
+                <h3><span lang="es">Casa remodelada en Urb. Metrópolis, Carolina</span><span lang="en">Remodeled house in Urb. Metrópolis, Carolina</span></h3>
+                <p class="zona">📍 Urb. Metrópolis, Carolina, PR</p>
+                <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="tarjeta" data-operacion="venta" data-tipo="multifamiliar" data-pueblo="Humacao" data-precio="165000" data-habitaciones="5" data-reposeida="no" data-inversion="si" data-orden="0">
+            <a class="tarjeta-enlace" href="propiedades/multifamiliar-mambiche-blanco-humacao.html">
+              <figure class="tarjeta-foto">
+                <img src="fotos/mambiche-blanco-humacao/01-fachada.webp" alt="Fachada — Multifamiliar de 3 unidades en Humacao" title="Multifamiliar de 3 unidades en Humacao" width="400" height="300" loading="lazy">
+                <figcaption>Foto/render: Fantastic Property</figcaption>
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Multifamiliar</span><span lang="en">Multifamily</span></span> <span class="chip inversion"><span lang="es">Inversión</span><span lang="en">Investment</span></span></p>
+                <p class="precio">$165,000 <span class="precio-nota"><span lang="es">Negociable</span><span lang="en">Negotiable</span></span></p>
+                <h3><span lang="es">Multifamiliar de 3 unidades en Humacao</span><span lang="en">3-unit multifamily property in Humacao</span></h3>
+                <p class="zona">📍 Bo. Mambiche Blanco, Humacao, PR</p>
+                <ul class="datos"><li><strong>3</strong> <span lang="es">unid.</span><span lang="en">units</span></li><li><strong>5</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>6</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="tarjeta" data-operacion="venta" data-tipo="apartamento" data-pueblo="Caguas" data-precio="349000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="0">
+            <a class="tarjeta-enlace" href="propiedades/apartamento-armonia-los-prados-caguas.html">
+              <figure class="tarjeta-foto">
+                <img src="fotos/armonia-los-prados-caguas/01-vista-aerea.webp" alt="Vista aérea — Apartamento en venta en Condominio Armonía, Los Prados" title="Apartamento en venta en Condominio Armonía, Los Prados" width="400" height="300" loading="lazy">
+                <figcaption>Foto: Fantastic Property</figcaption>
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                <p class="precio">$349,000</p>
+                <h3><span lang="es">Apartamento en venta en Condominio Armonía, Los Prados</span><span lang="en">Apartment for sale at Armonía Condominium, Los Prados</span></h3>
+                <p class="zona">📍 Cond. Armonía en Los Prados, Caguas, PR</p>
+                <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="tarjeta" data-operacion="renta" data-tipo="casa" data-pueblo="San Juan" data-precio="1100" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="0">
+            <a class="tarjeta-enlace" href="propiedades/casa-valencia-san-juan.html">
+              <figure class="tarjeta-foto">
+                <img src="fotos/valencia-san-juan/01-fachada.webp" alt="Fachada — Casa en renta en Urb. Valencia, San Juan" title="Casa en renta en Urb. Valencia, San Juan" width="400" height="300" loading="lazy">
+                <figcaption>Foto: Fantastic Property</figcaption>
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <p class="chips"><span class="chip renta"><span lang="es">Renta</span><span lang="en">For rent</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                <p class="precio">$1,100 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></p>
+                <h3><span lang="es">Casa en renta en Urb. Valencia, San Juan</span><span lang="en">House for rent in Urb. Valencia, San Juan</span></h3>
+                <p class="zona">📍 Urb. Valencia, San Juan, PR</p>
+                <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>1</strong> <span lang="es">baño</span><span lang="en">ba</span></li></ul>
+              </div>
+            </a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="seccion alt">
+    <!-- Por qué elegirnos -->
+    <section class="seccion" aria-labelledby="titulo-porque">
       <div class="contenedor">
-        <h2 data-t="porQue" style="margin-bottom:2rem"></h2>
+        <h2 id="titulo-porque"><span lang="es">Por qué elegirnos</span><span lang="en">Why choose us</span></h2>
         <div class="ventajas">
-          <div class="ventaja"><div class="icono">🏅</div><h3 data-t="v1t"></h3><p data-t="v1"></p></div>
-          <div class="ventaja"><div class="icono">📍</div><h3 data-t="v2t"></h3><p data-t="v2"></p></div>
-          <div class="ventaja"><div class="icono">📈</div><h3 data-t="v3t"></h3><p data-t="v3"></p></div>
-          <div class="ventaja"><div class="icono">💬</div><h3 data-t="v4t"></h3><p data-t="v4"></p></div>
+          <article class="ventaja"><p class="icono" aria-hidden="true">🏅</p><h3><span lang="es">Corredora licenciada</span><span lang="en">Licensed broker</span></h3><p lang="es">Xiomara Rosado, Lic. C-19844: asesoría profesional, clara y transparente.</p>
+<p lang="en">Xiomara Rosado, Lic. C-19844: professional, clear and transparent advice.</p></article>
+          <article class="ventaja"><p class="icono" aria-hidden="true">📍</p><h3><span lang="es">Conocemos la zona</span><span lang="en">We know the area</span></h3><p lang="es">Especialistas en el Área Este y Metro: Fajardo, Luquillo, Canóvanas, Carolina, Trujillo Alto, Caguas y más.</p>
+<p lang="en">Specialists in the East and Metro areas: Fajardo, Luquillo, Canóvanas, Carolina, Trujillo Alto, Caguas and more.</p></article>
+          <article class="ventaja"><p class="icono" aria-hidden="true">📈</p><h3><span lang="es">Inversionistas bienvenidos</span><span lang="en">Investors welcome</span></h3><p lang="es">Multifamiliares y propiedades con potencial de renta, explicadas con números claros.</p>
+<p lang="en">Multifamily and income properties, explained with clear numbers.</p></article>
+          <article class="ventaja"><p class="icono" aria-hidden="true">💬</p><h3><span lang="es">Respuesta rápida</span><span lang="en">Fast replies</span></h3><p lang="es">Escríbenos por WhatsApp y coordinamos tu visita el mismo día.</p>
+<p lang="en">Message us on WhatsApp and we'll schedule your showing the same day.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="seccion">
+    <!-- Cómo trabajamos -->
+    <section class="seccion alt" aria-labelledby="titulo-pasos">
       <div class="contenedor">
-        <div class="franja">
-          <div>
-            <h2 data-t="franjaTitulo"></h2>
-            <p data-t="franjaTexto"></p>
-          </div>
-          <a class="btn btn-dorado" id="franja-wa" target="_blank" rel="noopener" data-t="hablemos"></a>
-        </div>
+        <h2 id="titulo-pasos"><span lang="es">Cómo trabajamos</span><span lang="en">How we work</span></h2>
+        <ol class="pasos">
+          <li><p lang="es"><strong>Conversamos.</strong> Nos cuentas qué buscas, en qué pueblo y cuál es tu presupuesto.</p>
+<p lang="en"><strong>We talk.</strong> Tell us what you're looking for, where, and your budget.</p></li>
+          <li><p lang="es"><strong>Seleccionamos.</strong> Te mostramos solo las propiedades que encajan contigo.</p>
+<p lang="en"><strong>We shortlist.</strong> We show you only the properties that fit you.</p></li>
+          <li><p lang="es"><strong>Visitamos.</strong> Coordinamos las visitas en el horario que te convenga.</p>
+<p lang="en"><strong>We visit.</strong> We schedule showings at times that suit you.</p></li>
+          <li><p lang="es"><strong>Cerramos.</strong> Te acompañamos con la oferta, el financiamiento y el contrato.</p>
+<p lang="en"><strong>We close.</strong> We guide you through the offer, financing and contract.</p></li>
+        </ol>
       </div>
     </section>
+
+    <!-- Llamado a la acción -->
+    <section class="seccion" aria-labelledby="titulo-franja">
+      <div class="contenedor franja">
+        <div>
+          <h2 id="titulo-franja"><span lang="es">¿Quieres vender o rentar tu propiedad?</span><span lang="en">Want to sell or rent out your property?</span></h2>
+          <p lang="es">Te orientamos sin compromiso y la promovemos para que se venda o rente rápido.</p>
+          <p lang="en">We'll advise you at no cost and promote it so it sells or rents fast.</p>
+        </div>
+        <a class="btn btn-dorado" href="contacto.html"><span lang="es">Agendar una consulta</span><span lang="en">Book a consultation</span></a>
+      </div>
+    </section>
+
+    <!-- ===== Referencias y créditos de imágenes ===== -->
+    <aside class="contenedor referencias" aria-labelledby="titulo-referencias">
+      <h2 id="titulo-referencias"><span lang="es">Referencias y créditos</span><span lang="en">References and credits</span></h2>
+      <p><strong><span lang="es">Fuentes consultadas</span><span lang="en">Sources</span>:</strong></p>
+      <ul>
+        <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener"><span lang="es">Fantastic Property en Facebook</span><span lang="en">Fantastic Property on Facebook</span></a></li>
+        <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Listado de propiedades reposeídas de Fantastic Property</span><span lang="en">Fantastic Property bank-owned listings</span></a></li>
+        <li><a href="https://www.daco.pr.gov/" target="_blank" rel="noopener"><span lang="es">DACO — Departamento de Asuntos del Consumidor de Puerto Rico</span><span lang="en">DACO — Puerto Rico Department of Consumer Affairs</span></a></li>
+        <li><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener"><span lang="es">MDN Web Docs: HTML, CSS y JavaScript</span><span lang="en">MDN Web Docs: HTML, CSS and JavaScript</span></a></li>
+      </ul>
+      <p><strong><span lang="es">Derechos de las imágenes</span><span lang="en">Image rights</span>:</strong></p>
+      <ul>
+        <li><span lang="es">Logo y fondo de portada: © Fantastic Property, usados con permiso.</span><span lang="en">Logo and cover background: © Fantastic Property, used with permission.</span></li>
+        <li><span lang="es">Fotos de las propiedades: © Fantastic Property.</span><span lang="en">Property photos: © Fantastic Property.</span></li>
+      </ul>
+    </aside>
   </main>
 
-  <footer id="pie"></footer>
+  <!-- ===== Pie de página: datos del negocio, autoría y fecha ===== -->
+  <footer class="sitio-pie">
+    <div class="contenedor pie-rejilla">
+      <section>
+        <h2>Fantastic Property</h2>
+        <p><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></p>
+        <p><strong>Xiomara Rosado · Lic. C-19844</strong></p>
+        <p><span lang="es">Especialistas en el Área Este y Metro de Puerto Rico.</span><span lang="en">Specialists in Puerto Rico's East and Metro areas.</span></p>
+      </section>
+      <section>
+        <h2><span lang="es">Contacto directo</span><span lang="en">Direct contact</span></h2>
+        <ul>
+          <li><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a></li>
+          <li><span lang="es">Celular</span><span lang="en">Cell</span>: <a href="tel:7874352631">787-435-2631</a></li>
+          <li>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Navegación</span><span lang="en">Navigation</span></h2>
+        <ul>
+          <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+          <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+          <li><a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a></li>
+          <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Propiedades reposeídas ↗</span><span lang="en">Bank-owned listings ↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Síguenos</span><span lang="en">Follow us</span></h2>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="https://wa.me/17874352631" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="contenedor pie-legal">
+      <p class="autoria">© <time datetime="2026-12-03"><span lang="es">3 de diciembre de 2026</span><span lang="en">December 3, 2026</span></time> Jesiel Ayala · Universidad Interamericana de Puerto Rico, Recinto de Fajardo · COMP 2051 · <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      <a class="volver-arriba" href="#arriba">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
 
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
-  <script src="assets/js/paginas/inicio.js?v=202612030215"></script>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20de%20Fantastic%20Property." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+    <span class="solo-lectores">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/idioma.js?v=202612030247"></script>
 </body>
 </html>

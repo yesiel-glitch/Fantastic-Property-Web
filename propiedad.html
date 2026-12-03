@@ -2,23 +2,26 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Propiedad | Fantastic Property</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirigiendo… | Fantastic Property</title>
+  <meta name="description" content="Página de redirección para los enlaces antiguos de las propiedades de Fantastic Property.">
+  <meta name="robots" content="noindex">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
-<body data-pagina="propiedades">
-  <header id="encabezado"></header>
-
-  <main class="seccion" style="padding-top:2rem">
-    <div class="contenedor" id="contenido"></div>
+<body>
+  <!-- Esta página solo existe para que sigan funcionando los enlaces antiguos
+       (propiedad.html?id=...). Ahora cada propiedad tiene su propia página en la
+       carpeta propiedades/. -->
+  <main class="contenedor seccion">
+    <h1>Fantastic Property</h1>
+    <p>Las propiedades ahora tienen su propia página. Si no se te redirige automáticamente,
+      <a href="propiedades.html">mira todas las propiedades aquí</a>.</p>
   </main>
-
-  <footer id="pie"></footer>
-
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
-  <script src="assets/js/paginas/ficha.js?v=202612030215"></script>
+  <script>
+    // Lleva al visitante a la nueva página de la propiedad, si el enlace trae ?id=
+    var id = new URLSearchParams(location.search).get("id");
+    location.replace(id ? "propiedades/" + encodeURIComponent(id) + ".html" : "propiedades.html");
+  </script>
 </body>
 </html>

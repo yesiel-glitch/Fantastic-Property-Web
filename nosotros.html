@@ -2,46 +2,202 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre nosotros | Fantastic Property</title>
+  <meta name="description" content="Conoce a Fantastic Property, corredora de bienes raíces licenciada en Puerto Rico dirigida por Xiomara Rosado, Lic. C-19844.">
+  <meta name="keywords" content="Fantastic Property, Xiomara Rosado, corredora licenciada, Luquillo, bienes raíces">
+  <meta name="author" content="Jesiel Ayala">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030247">
 </head>
-<body data-pagina="nosotros">
-  <header id="encabezado"></header>
-
-  <main>
-    <section class="cabecera-pagina">
+<body>
+  <!-- ===== Encabezado: logo, título y menú principal ===== -->
+  <header class="sitio-encabezado" id="arriba">
+    <div class="barra-sup">
       <div class="contenedor">
-        <h1 data-t="nosotrosTitulo"></h1>
-        <p data-t="nosotrosSub"></p>
+        <p><span lang="es">Corredora responsable</span><span lang="en">Responsible broker</span>: <strong>Xiomara Rosado, Lic. C-19844</strong></p>
+        <p><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a> · Cel: <a href="tel:7874352631">787-435-2631</a></p>
       </div>
-    </section>
-
-    <section class="seccion">
-      <div class="contenedor" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:3rem; align-items:center">
-        <div>
-          <span class="etiqueta-sup" data-t="nuestraHistoria"></span>
-          <p id="historia" style="font-size:1.1rem"></p>
-          <a class="btn btn-primario" href="contacto.html" data-t="agendar"></a>
+    </div>
+    <div class="contenedor encabezado-principal">
+      <a class="marca" href="index.html">
+        <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property: una llave verde con casas azules" title="Fantastic Property" width="123" height="52">
+        <span class="marca-texto">
+          <span class="marca-nombre">Fantastic Property</span>
+          <span class="marca-lema"><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></span>
+        </span>
+      </a>
+      <!-- Menú para celular: la casilla escondida abre y cierra el menú solo con CSS -->
+      <input type="checkbox" id="menu-abierto" class="menu-check">
+      <label for="menu-abierto" class="menu-boton"><span aria-hidden="true">☰</span><span class="solo-lectores">Menú</span></label>
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+        <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+        <li><a href="nosotros.html" aria-current="page"><span lang="es">Nosotros</span><span lang="en">About us</span></a></li>
+        <li><a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false">EN</button>
         </div>
-        <img id="logo-grande" alt="" style="width:100%; max-width:520px; justify-self:center">
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <section class="cabecera-pagina" aria-labelledby="titulo-pagina">
+      <div class="contenedor">
+        <h1 id="titulo-pagina"><span lang="es">Sobre nosotros</span><span lang="en">About us</span></h1>
+        <p lang="es">Corredora de bienes raíces licenciada en Puerto Rico.</p>
+        <p lang="en">Licensed real estate brokerage in Puerto Rico.</p>
       </div>
     </section>
 
-    <section class="seccion alt">
-      <div class="contenedor">
-        <h2 data-t="equipo" style="margin-bottom:2rem"></h2>
-        <div class="equipo" id="equipo"></div>
+    <section class="seccion" aria-labelledby="titulo-quienes">
+      <div class="contenedor dos-columnas">
+        <div class="texto-largo">
+          <span class="etiqueta-sup"><span lang="es">Quiénes somos</span><span lang="en">Who we are</span></span>
+          <h2 id="titulo-quienes"><span lang="es">Una corredora cercana, con base en Luquillo</span><span lang="en">A close-knit brokerage based in Luquillo</span></h2>
+          <p lang="es">Fantastic Property es una corredora de bienes raíces licenciada en Puerto Rico, dirigida por Xiomara Rosado (Lic. C-19844). Ayudamos a familias e inversionistas a comprar, vender y rentar propiedades residenciales, multifamiliares, comerciales y reposeídas en el Área Este y en el Área Metro, con asesoría directa y coordinación rápida de visitas.</p>
+          <p lang="en">Fantastic Property is a licensed real estate brokerage in Puerto Rico led by Xiomara Rosado (Lic. C-19844). We help families and investors buy, sell and rent residential, multifamily, commercial and bank-owned properties in the East and Metro areas, with direct advice and fast showing coordination.</p>
+          <p lang="es">Nuestra oficina está en Luquillo, pero trabajamos en muchos pueblos: Fajardo, Canóvanas, Carolina, San Juan, Trujillo Alto, Caguas, Cidra y Humacao, entre otros. Conocer de cerca cada zona nos permite orientar mejor a nuestros clientes sobre precios, accesos, escuelas y servicios cercanos.</p>
+          <p lang="en">Our office is in Luquillo, but we work in many towns: Fajardo, Canóvanas, Carolina, San Juan, Trujillo Alto, Caguas, Cidra and Humacao, among others. Knowing each area up close lets us better advise our clients on prices, access, schools and nearby services.</p>
+          <p lang="es">Además del corretaje, contamos con un equipo de profesionales para remodelación y servicios de handyman, de modo que podemos ayudarte tanto a encontrar tu propiedad como a dejarla lista para vivir, rentar o vender.</p>
+          <p lang="en">Besides brokerage, we have a team of professionals for remodeling and handyman services, so we can help you both find your property and get it ready to live in, rent or sell.</p>
+        </div>
+        <figure>
+          <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property" title="Logo de Fantastic Property" width="520" height="219">
+          <figcaption><span lang="es">Logo de Fantastic Property. Imagen: © Fantastic Property.</span><span lang="en">Fantastic Property logo. Image: © Fantastic Property.</span></figcaption>
+        </figure>
       </div>
     </section>
+
+    <section class="seccion alt" aria-labelledby="titulo-mision">
+      <h2 id="titulo-mision" class="contenedor"><span lang="es">Misión, visión y valores</span><span lang="en">Mission, vision and values</span></h2>
+      <div class="contenedor ventajas">
+        <article class="ventaja">
+          <h3><span lang="es">Misión</span><span lang="en">Mission</span></h3>
+          <p lang="es">Ayudar a cada cliente a encontrar, vender o rentar su propiedad con honestidad, rapidez y un trato humano, explicando cada paso con palabras sencillas.</p>
+          <p lang="en">To help every client find, sell or rent their property with honesty, speed and a human touch, explaining every step in plain words.</p>
+        </article>
+        <article class="ventaja">
+          <h3><span lang="es">Visión</span><span lang="en">Vision</span></h3>
+          <p lang="es">Ser la corredora de confianza del Área Este de Puerto Rico, reconocida por su servicio cercano y por cuidar los intereses de compradores, vendedores e inquilinos por igual.</p>
+          <p lang="en">To be the trusted brokerage of Puerto Rico's East area, known for close service and for protecting the interests of buyers, sellers and tenants alike.</p>
+        </article>
+        <article class="ventaja">
+          <h3><span lang="es">Valores</span><span lang="en">Values</span></h3>
+          <ul class="lista-check">
+            <li><span lang="es">Transparencia</span><span lang="en">Transparency</span></li>
+            <li><span lang="es">Responsabilidad</span><span lang="en">Responsibility</span></li>
+            <li><span lang="es">Respeto</span><span lang="en">Respect</span></li>
+            <li><span lang="es">Compromiso con la comunidad</span><span lang="en">Community commitment</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-equipo">
+      <div class="contenedor">
+        <h2 id="titulo-equipo"><span lang="es">Nuestro equipo</span><span lang="en">Our team</span></h2>
+        <div class="persona">
+          <p class="avatar" aria-hidden="true">XR</p>
+          <div>
+            <h3>Xiomara Rosado</h3>
+            <p><span lang="es">Corredora de Bienes Raíces · Lic. C-19844</span><span lang="en">Real Estate Broker · Lic. C-19844</span></p>
+            <p lang="es">Dirige Fantastic Property y atiende personalmente cada consulta, visita y negociación.</p>
+            <p lang="en">Leads Fantastic Property and personally handles every inquiry, showing and negotiation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion alt" aria-labelledby="titulo-clientes">
+      <div class="contenedor texto-largo">
+        <h2 id="titulo-clientes"><span lang="es">Cómo trabajamos con nuestros clientes</span><span lang="en">How we work with our clients</span></h2>
+        <p lang="es">Cada cliente llega con una historia distinta: una familia que busca su primera casa, una persona que necesita rentar cerca de su trabajo, un dueño que quiere vender una propiedad heredada o un inversionista que busca ingresos de renta. Por eso empezamos siempre escuchando. Antes de mostrar una sola propiedad, queremos entender tu presupuesto, el pueblo que prefieres, cuántas personas vivirán en la casa y qué no puede faltar.</p>
+        <p lang="en">Every client arrives with a different story: a family looking for their first home, someone who needs to rent near work, an owner who wants to sell an inherited property, or an investor seeking rental income. That's why we always start by listening. Before showing a single property, we want to understand your budget, preferred town, how many people will live in the home and what you can't do without.</p>
+        <p lang="es">Durante todo el proceso te explicamos cada documento y cada paso con palabras sencillas, sin prisa y sin presión. Coordinamos las visitas, hablamos con la otra parte por ti y te avisamos de cualquier detalle importante, como deudas de la propiedad, cuotas de mantenimiento o reparaciones pendientes. Nuestro trabajo termina cuando tú estás satisfecho con la decisión que tomaste.</p>
+        <p lang="en">Throughout the process we explain every document and step in plain words, without rushing or pressuring you. We schedule showings, speak with the other party on your behalf and let you know about any important detail, such as property debts, maintenance fees or pending repairs. Our job ends when you're happy with the decision you made.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-proyecto">
+      <div class="contenedor texto-largo">
+        <h2 id="titulo-proyecto"><span lang="es">Sobre este sitio web</span><span lang="en">About this website</span></h2>
+        <p lang="es">Este sitio fue desarrollado por Jesiel Ayala como proyecto final del curso COMP 2051 de la Universidad Interamericana de Puerto Rico, Recinto de Fajardo. Está construido con HTML, CSS y un poco de JavaScript, y se publica gratis con GitHub Pages. El objetivo fue crear una página real y útil para un negocio local, aplicando lo aprendido en el curso: estructura semántica, diseño responsivo, formularios, tablas e interactividad.</p>
+        <p lang="en">This site was built by Jesiel Ayala as the final project for the COMP 2051 course at the Inter American University of Puerto Rico, Fajardo Campus. It is made with HTML, CSS and a little JavaScript, and is published for free with GitHub Pages. The goal was to create a real, useful website for a local business, applying what was learned in the course: semantic structure, responsive design, forms, tables and interactivity.</p>
+        <p><span lang="es">Contacto del autor</span><span lang="en">Author contact</span>: <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Referencias y créditos de imágenes ===== -->
+    <aside class="contenedor referencias" aria-labelledby="titulo-referencias">
+      <h2 id="titulo-referencias"><span lang="es">Referencias y créditos</span><span lang="en">References and credits</span></h2>
+      <p><strong><span lang="es">Fuentes consultadas</span><span lang="en">Sources</span>:</strong></p>
+      <ul>
+        <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener"><span lang="es">Fantastic Property en Facebook</span><span lang="en">Fantastic Property on Facebook</span></a></li>
+        <li><a href="https://www.daco.pr.gov/" target="_blank" rel="noopener"><span lang="es">DACO — Departamento de Asuntos del Consumidor de Puerto Rico</span><span lang="en">DACO — Puerto Rico Department of Consumer Affairs</span></a></li>
+        <li><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener"><span lang="es">MDN Web Docs: HTML, CSS y JavaScript</span><span lang="en">MDN Web Docs: HTML, CSS and JavaScript</span></a></li>
+        <li><a href="https://validator.w3.org/" target="_blank" rel="noopener"><span lang="es">Validador HTML del W3C</span><span lang="en">W3C HTML validator</span></a></li>
+      </ul>
+      <p><strong><span lang="es">Derechos de las imágenes</span><span lang="en">Image rights</span>:</strong></p>
+      <ul>
+        <li><span lang="es">Logo y fondo de portada: © Fantastic Property, usados con permiso.</span><span lang="en">Logo and cover background: © Fantastic Property, used with permission.</span></li>
+        <li><span lang="es">Avatar de la corredora: iniciales en texto, sin foto.</span><span lang="en">Broker avatar: text initials, no photo.</span></li>
+      </ul>
+    </aside>
   </main>
 
-  <footer id="pie"></footer>
+  <!-- ===== Pie de página: datos del negocio, autoría y fecha ===== -->
+  <footer class="sitio-pie">
+    <div class="contenedor pie-rejilla">
+      <section>
+        <h2>Fantastic Property</h2>
+        <p><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></p>
+        <p><strong>Xiomara Rosado · Lic. C-19844</strong></p>
+        <p><span lang="es">Especialistas en el Área Este y Metro de Puerto Rico.</span><span lang="en">Specialists in Puerto Rico's East and Metro areas.</span></p>
+      </section>
+      <section>
+        <h2><span lang="es">Contacto directo</span><span lang="en">Direct contact</span></h2>
+        <ul>
+          <li><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a></li>
+          <li><span lang="es">Celular</span><span lang="en">Cell</span>: <a href="tel:7874352631">787-435-2631</a></li>
+          <li>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Navegación</span><span lang="en">Navigation</span></h2>
+        <ul>
+          <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+          <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+          <li><a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a></li>
+          <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Propiedades reposeídas ↗</span><span lang="en">Bank-owned listings ↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Síguenos</span><span lang="en">Follow us</span></h2>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="https://wa.me/17874352631" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="contenedor pie-legal">
+      <p class="autoria">© <time datetime="2026-12-03"><span lang="es">3 de diciembre de 2026</span><span lang="en">December 3, 2026</span></time> Jesiel Ayala · Universidad Interamericana de Puerto Rico, Recinto de Fajardo · COMP 2051 · <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      <a class="volver-arriba" href="#arriba">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
 
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
-  <script src="assets/js/paginas/nosotros.js?v=202612030215"></script>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20de%20Fantastic%20Property." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+    <span class="solo-lectores">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/idioma.js?v=202612030247"></script>
 </body>
 </html>

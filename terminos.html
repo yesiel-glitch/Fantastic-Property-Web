@@ -2,30 +2,174 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Términos y condiciones | Fantastic Property</title>
+  <meta name="description" content="Términos y condiciones de uso del sitio de Fantastic Property: información de propiedades, visitas, imágenes y privacidad.">
+  <meta name="keywords" content="términos y condiciones, privacidad, Fantastic Property">
+  <meta name="author" content="Jesiel Ayala">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030247">
 </head>
-<body data-pagina="terminos">
-  <header id="encabezado"></header>
+<body>
+  <!-- ===== Encabezado: logo, título y menú principal ===== -->
+  <header class="sitio-encabezado" id="arriba">
+    <div class="barra-sup">
+      <div class="contenedor">
+        <p><span lang="es">Corredora responsable</span><span lang="en">Responsible broker</span>: <strong>Xiomara Rosado, Lic. C-19844</strong></p>
+        <p><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a> · Cel: <a href="tel:7874352631">787-435-2631</a></p>
+      </div>
+    </div>
+    <div class="contenedor encabezado-principal">
+      <a class="marca" href="index.html">
+        <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property: una llave verde con casas azules" title="Fantastic Property" width="123" height="52">
+        <span class="marca-texto">
+          <span class="marca-nombre">Fantastic Property</span>
+          <span class="marca-lema"><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></span>
+        </span>
+      </a>
+      <!-- Menú para celular: la casilla escondida abre y cierra el menú solo con CSS -->
+      <input type="checkbox" id="menu-abierto" class="menu-check">
+      <label for="menu-abierto" class="menu-boton"><span aria-hidden="true">☰</span><span class="solo-lectores">Menú</span></label>
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+        <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+        <li><a href="nosotros.html"><span lang="es">Nosotros</span><span lang="en">About us</span></a></li>
+        <li><a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
 
+  <!-- ===== Contenido principal ===== -->
   <main>
-    <section class="cabecera-pagina">
-      <div class="contenedor"><h1 data-t="terminos"></h1></div>
-    </section>
-    <section class="seccion">
-      <div class="contenedor" style="max-width:780px">
-        <p data-t="tc1"></p>
-        <p data-t="tc2"></p>
+    <section class="cabecera-pagina" aria-labelledby="titulo-pagina">
+      <div class="contenedor">
+        <h1 id="titulo-pagina"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></h1>
+        <p lang="es">Reglas de uso de este sitio web y de la información que publica.</p>
+        <p lang="en">Rules for using this website and the information it publishes.</p>
       </div>
     </section>
+
+    <section class="seccion" aria-label="Términos">
+      <div class="contenedor texto-largo">
+        <article>
+          <h2><span lang="es">1. Información de las propiedades</span><span lang="en">1. Property information</span></h2>
+          <p lang="es">La información publicada en este portal de Fantastic Property (Lic. C-19844) tiene fines informativos y está sujeta a verificación de disponibilidad, cambios de precio o retiro del mercado sin previo aviso. Las descripciones, medidas y características se basan en los datos ofrecidos por los dueños y pueden contener errores; por eso recomendamos confirmar cada detalle durante la visita.</p>
+          <p lang="en">The information published on this Fantastic Property (Lic. C-19844) website is for informational purposes and is subject to availability, price changes or withdrawal from the market without notice. Descriptions, measurements and features are based on data provided by owners and may contain errors, so we recommend confirming every detail during the showing.</p>
+        </article>
+        <article>
+          <h2><span lang="es">2. Proyecciones de renta e inversión</span><span lang="en">2. Rent and investment projections</span></h2>
+          <p lang="es">Las proyecciones de renta o inversión son estimados referenciales y deben ser validados según el financiamiento y la evaluación de cada comprador. Ningún estimado publicado en este sitio constituye una garantía de ingresos ni un consejo financiero personalizado.</p>
+          <p lang="en">Rent or investment projections are reference estimates and must be validated according to each buyer's financing and evaluation. No estimate published on this site is a guarantee of income or personalized financial advice.</p>
+        </article>
+        <article>
+          <h2><span lang="es">3. Visitas</span><span lang="en">3. Showings</span></h2>
+          <p lang="es">Las visitas a propiedades residenciales o reposeídas se hacen siempre con cita previa. Para algunas propiedades se requiere evidencia de precualificación bancaria o de fondos disponibles antes de la visita. Algunas propiedades pueden indicar que no están disponibles para visitas por un tiempo; en ese caso lo verás señalado en su página.</p>
+          <p lang="en">Showings of residential or bank-owned properties are always by appointment. Some properties require proof of bank pre-qualification or available funds before the showing. Some properties may indicate that they are unavailable for showings for a while; in that case it will be noted on their page.</p>
+        </article>
+        <article>
+          <h2><span lang="es">4. Imágenes</span><span lang="en">4. Images</span></h2>
+          <p lang="es">Las fotos de las propiedades pertenecen a Fantastic Property o a sus clientes y no pueden copiarse sin permiso. Algunas imágenes son renders o han sido optimizadas con herramientas digitales para mostrar el potencial de la propiedad; cuando es así, se indica con un aviso en la página de esa propiedad.</p>
+          <p lang="en">Property photos belong to Fantastic Property or its clients and may not be copied without permission. Some images are renders or have been enhanced with digital tools to show a property's potential; when that is the case, a notice appears on that property's page.</p>
+        </article>
+        <article>
+          <h2><span lang="es">5. Privacidad</span><span lang="en">5. Privacy</span></h2>
+          <p lang="es">Este sitio no guarda los datos que escribes en el formulario de contacto. Al enviarlo, la información se pasa a WhatsApp en tu propio dispositivo y solo la recibe Fantastic Property. El sitio guarda en tu navegador únicamente el idioma que eliges (español o inglés), para recordarlo entre páginas.</p>
+          <p lang="en">This site does not store the data you enter in the contact form. When you send it, the information is passed to WhatsApp on your own device and is received only by Fantastic Property. The site only stores, in your browser, the language you choose (Spanish or English) to remember it between pages.</p>
+        </article>
+        <article>
+          <h2><span lang="es">6. Proyecto académico</span><span lang="en">6. Academic project</span></h2>
+          <p lang="es">Este sitio fue desarrollado por Jesiel Ayala como proyecto final del curso COMP 2051 de la Universidad Interamericana de Puerto Rico, Recinto de Fajardo, para el negocio real Fantastic Property. Para dudas sobre el sitio, escribe a <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a>.</p>
+          <p lang="en">This site was built by Jesiel Ayala as the final project for the COMP 2051 course at the Inter American University of Puerto Rico, Fajardo Campus, for the real business Fantastic Property. For questions about the site, write to <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a>.</p>
+        </article>
+        <article>
+          <h2><span lang="es">7. Enlaces a otros sitios</span><span lang="en">7. Links to other sites</span></h2>
+          <p lang="es">Este sitio incluye enlaces a otros portales, como Facebook, WhatsApp, Google Maps y agencias de gobierno. Fantastic Property no controla el contenido de esos sitios ni es responsable de sus políticas de privacidad. Te recomendamos leer los términos de cada uno antes de usarlos.</p>
+          <p lang="en">This site includes links to other portals, such as Facebook, WhatsApp, Google Maps and government agencies. Fantastic Property does not control the content of those sites and is not responsible for their privacy policies. We recommend reading each one's terms before using them.</p>
+        </article>
+        <article>
+          <h2><span lang="es">8. Cambios a estos términos</span><span lang="en">8. Changes to these terms</span></h2>
+          <p lang="es">Estos términos pueden actualizarse en cualquier momento para reflejar cambios en el negocio o en la ley. La versión vigente es siempre la que aparece en esta página. Si sigues usando el sitio después de un cambio, se entiende que aceptas los términos actualizados.</p>
+          <p lang="en">These terms may be updated at any time to reflect changes in the business or the law. The current version is always the one on this page. If you keep using the site after a change, you are deemed to accept the updated terms.</p>
+        </article>
+        <article>
+          <h2><span lang="es">9. Accesibilidad</span><span lang="en">9. Accessibility</span></h2>
+          <p lang="es">Queremos que este sitio pueda usarlo todo el mundo. Por eso las imágenes tienen descripciones para lectores de pantalla, los colores tienen buen contraste y el sitio funciona en computadoras, tabletas y celulares. Si encuentras alguna dificultad para usarlo, escríbenos y lo corregiremos.</p>
+          <p lang="en">We want everyone to be able to use this site. That's why images have descriptions for screen readers, colors have good contrast and the site works on computers, tablets and phones. If you find anything hard to use, write to us and we'll fix it.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Referencias y créditos de imágenes ===== -->
+    <aside class="contenedor referencias" aria-labelledby="titulo-referencias">
+      <h2 id="titulo-referencias"><span lang="es">Referencias y créditos</span><span lang="en">References and credits</span></h2>
+      <p><strong><span lang="es">Fuentes consultadas</span><span lang="en">Sources</span>:</strong></p>
+      <ul>
+        <li><a href="https://www.daco.pr.gov/" target="_blank" rel="noopener"><span lang="es">DACO — Departamento de Asuntos del Consumidor de Puerto Rico</span><span lang="en">DACO — Puerto Rico Department of Consumer Affairs</span></a></li>
+        <li><a href="https://www.hud.gov/" target="_blank" rel="noopener"><span lang="es">HUD — Departamento de Vivienda y Desarrollo Urbano de EE. UU.</span><span lang="en">HUD — U.S. Department of Housing and Urban Development</span></a></li>
+        <li><a href="https://www.crimpr.net/" target="_blank" rel="noopener"><span lang="es">CRIM — Centro de Recaudación de Ingresos Municipales</span><span lang="en">CRIM — Municipal Revenue Collection Center</span></a></li>
+        <li><a href="https://validator.w3.org/" target="_blank" rel="noopener"><span lang="es">Validador HTML del W3C</span><span lang="en">W3C HTML validator</span></a></li>
+      </ul>
+      <p><strong><span lang="es">Derechos de las imágenes</span><span lang="en">Image rights</span>:</strong></p>
+      <ul>
+        <li><span lang="es">Logo y fondo de portada: © Fantastic Property, usados con permiso.</span><span lang="en">Logo and cover background: © Fantastic Property, used with permission.</span></li>
+        <li><span lang="es">Esta página no tiene imágenes además del logo.</span><span lang="en">This page has no images other than the logo.</span></li>
+      </ul>
+    </aside>
   </main>
 
-  <footer id="pie"></footer>
+  <!-- ===== Pie de página: datos del negocio, autoría y fecha ===== -->
+  <footer class="sitio-pie">
+    <div class="contenedor pie-rejilla">
+      <section>
+        <h2>Fantastic Property</h2>
+        <p><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></p>
+        <p><strong>Xiomara Rosado · Lic. C-19844</strong></p>
+        <p><span lang="es">Especialistas en el Área Este y Metro de Puerto Rico.</span><span lang="en">Specialists in Puerto Rico's East and Metro areas.</span></p>
+      </section>
+      <section>
+        <h2><span lang="es">Contacto directo</span><span lang="en">Direct contact</span></h2>
+        <ul>
+          <li><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a></li>
+          <li><span lang="es">Celular</span><span lang="en">Cell</span>: <a href="tel:7874352631">787-435-2631</a></li>
+          <li>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Navegación</span><span lang="en">Navigation</span></h2>
+        <ul>
+          <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+          <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+          <li><a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a></li>
+          <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Propiedades reposeídas ↗</span><span lang="en">Bank-owned listings ↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Síguenos</span><span lang="en">Follow us</span></h2>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="https://wa.me/17874352631" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="contenedor pie-legal">
+      <p class="autoria">© <time datetime="2026-12-03"><span lang="es">3 de diciembre de 2026</span><span lang="en">December 3, 2026</span></time> Jesiel Ayala · Universidad Interamericana de Puerto Rico, Recinto de Fajardo · COMP 2051 · <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      <a class="volver-arriba" href="#arriba">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
 
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20de%20Fantastic%20Property." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+    <span class="solo-lectores">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/idioma.js?v=202612030247"></script>
 </body>
 </html>

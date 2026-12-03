@@ -2,62 +2,502 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Propiedades | Fantastic Property</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propiedades en venta y renta | Fantastic Property</title>
+  <meta name="description" content="Listado de casas, apartamentos y multifamiliares en venta y renta en Puerto Rico, con filtros por pueblo, tipo, precio y habitaciones.">
+  <meta name="keywords" content="propiedades en venta Puerto Rico, apartamentos en renta, multifamiliar, casas Carolina, Trujillo Alto">
+  <meta name="author" content="Jesiel Ayala">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030247">
 </head>
-<body data-pagina="propiedades">
-  <header id="encabezado"></header>
-
-  <main>
-    <section class="cabecera-pagina">
+<body>
+  <!-- ===== Encabezado: logo, título y menú principal ===== -->
+  <header class="sitio-encabezado" id="arriba">
+    <div class="barra-sup">
       <div class="contenedor">
-        <h1 data-t="propiedades"></h1>
-        <p data-t="listadoSub"></p>
+        <p><span lang="es">Corredora responsable</span><span lang="en">Responsible broker</span>: <strong>Xiomara Rosado, Lic. C-19844</strong></p>
+        <p><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a> · Cel: <a href="tel:7874352631">787-435-2631</a></p>
+      </div>
+    </div>
+    <div class="contenedor encabezado-principal">
+      <a class="marca" href="index.html">
+        <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property: una llave verde con casas azules" title="Fantastic Property" width="123" height="52">
+        <span class="marca-texto">
+          <span class="marca-nombre">Fantastic Property</span>
+          <span class="marca-lema"><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></span>
+        </span>
+      </a>
+      <!-- Menú para celular: la casilla escondida abre y cierra el menú solo con CSS -->
+      <input type="checkbox" id="menu-abierto" class="menu-check">
+      <label for="menu-abierto" class="menu-boton"><span aria-hidden="true">☰</span><span class="solo-lectores">Menú</span></label>
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="propiedades.html" aria-current="page"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+        <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+        <li><a href="nosotros.html"><span lang="es">Nosotros</span><span lang="en">About us</span></a></li>
+        <li><a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <section class="cabecera-pagina" aria-labelledby="titulo-pagina">
+      <div class="contenedor">
+        <h1 id="titulo-pagina"><span lang="es">Propiedades</span><span lang="en">Properties</span></h1>
+        <p lang="es">Todas las propiedades que tenemos disponibles hoy en venta y en renta. Usa los filtros para encontrar la tuya.</p>
+        <p lang="en">All the properties we have available today for sale and for rent. Use the filters to find yours.</p>
       </div>
     </section>
 
-    <section class="seccion" style="padding-top:2.5rem">
+    <section class="seccion" aria-labelledby="titulo-como-buscar">
+      <div class="contenedor texto-largo">
+        <h2 id="titulo-como-buscar"><span lang="es">Cómo usar este listado</span><span lang="en">How to use this list</span></h2>
+        <p lang="es">A la izquierda tienes los filtros. Puedes ver solo las propiedades en venta o solo las de renta, elegir el tipo de propiedad y el pueblo, poner un precio mínimo y uno máximo, y pedir un número mínimo de habitaciones. Los resultados cambian al instante, sin recargar la página, y el contador te dice cuántas propiedades cumplen lo que buscas. Si te quedas sin resultados, usa el botón «Limpiar filtros» para empezar de nuevo.</p>
+        <p lang="en">The filters are on the left. You can see only properties for sale or only rentals, choose the property type and town, set a minimum and maximum price, and ask for a minimum number of bedrooms. Results update instantly, without reloading the page, and the counter tells you how many properties match. If nothing matches, use the «Clear filters» button to start over.</p>
+        <p lang="es">En las propiedades en renta el precio es mensual. Antes de visitar una, revisa en su página la sección de requisitos: casi siempre se pide identificación, evidencia de ingresos y un depósito. En las propiedades en venta, te recomendamos tener una precualificación de tu banco o cooperativa; así sabrás cuánto puedes pagar y tu oferta tendrá más peso frente al vendedor.</p>
+        <p lang="en">For rentals the price is monthly. Before visiting one, check the requirements section on its page: you'll almost always need ID, proof of income and a deposit. For properties for sale, we recommend getting pre-qualified by your bank or credit union; that way you'll know your budget and your offer will carry more weight with the seller.</p>
+      </div>
+    </section>
+
+    <section class="seccion alt" aria-labelledby="titulo-listado">
       <div class="contenedor listado">
-        <aside class="filtros" id="filtros">
-          <h3 data-t="filtros"></h3>
-          <div class="campo"><span class="campo" data-t="operacion"></span>
-            <div class="segmento" id="f-op"></div>
-          </div>
-          <label class="campo"><span data-t="tipo"></span><select id="f-tipo"></select></label>
-          <label class="campo"><span data-t="pueblo"></span><select id="f-pueblo"></select></label>
-          <div class="dos-col">
-            <label class="campo"><span data-t="precioMin"></span><input id="f-min" type="number" min="0" step="1000" inputmode="numeric" placeholder="$"></label>
-            <label class="campo"><span data-t="precioMax"></span><input id="f-max" type="number" min="0" step="1000" inputmode="numeric" placeholder="$"></label>
-          </div>
-          <label class="campo"><span data-t="habitaciones"></span>
-            <select id="f-hab"><option value="0"></option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
-          </label>
-          <label class="casilla"><input type="checkbox" id="f-repo"> <span data-t="soloReposeidas"></span></label>
-          <label class="casilla"><input type="checkbox" id="f-inv"> <span data-t="soloInversion"></span></label>
-          <button class="btn btn-secundario" id="f-limpiar" type="button" data-t="limpiar"></button>
-          <div class="aviso-reposeidas" id="aviso-repo"></div>
+        <!-- Filtros (los aplica filtros.js) -->
+        <aside class="filtros" aria-labelledby="titulo-filtros">
+          <form id="form-filtros">
+            <h2 id="titulo-filtros"><span lang="es">Filtros</span><span lang="en">Filters</span></h2>
+            <fieldset>
+              <legend><span lang="es">Operación</span><span lang="en">Listing</span></legend>
+              <div class="opciones-linea">
+                <label class="opcion"><input type="radio" name="operacion" value="" checked> <span lang="es">Todas</span><span lang="en">All</span></label>
+                <label class="opcion"><input type="radio" name="operacion" value="venta"> <span lang="es">Venta</span><span lang="en">Sale</span></label>
+                <label class="opcion"><input type="radio" name="operacion" value="renta"> <span lang="es">Renta</span><span lang="en">Rent</span></label>
+              </div>
+            </fieldset>
+            <label class="campo"><span lang="es">Tipo</span><span lang="en">Type</span>
+              <select name="tipo">
+                <option value="" data-en="Any">Cualquiera</option>
+                <option value="apartamento" data-en="Apartment">Apartamento</option>
+                <option value="casa" data-en="House">Casa</option>
+                <option value="multifamiliar" data-en="Multifamily">Multifamiliar</option>
+              </select>
+            </label>
+            <label class="campo"><span lang="es">Pueblo</span><span lang="en">Town</span>
+              <select name="pueblo">
+                <option value="" data-en="Any">Cualquiera</option>
+                <option value="Caguas">Caguas</option>
+                <option value="Canóvanas">Canóvanas</option>
+                <option value="Carolina">Carolina</option>
+                <option value="Cidra">Cidra</option>
+                <option value="Fajardo">Fajardo</option>
+                <option value="Humacao">Humacao</option>
+                <option value="San Juan">San Juan</option>
+                <option value="Trujillo Alto">Trujillo Alto</option>
+              </select>
+            </label>
+            <div class="dos-col">
+              <label class="campo"><span lang="es">Precio mín.</span><span lang="en">Min price</span><input type="number" name="min" min="0" step="1000" placeholder="$"></label>
+              <label class="campo"><span lang="es">Precio máx.</span><span lang="en">Max price</span><input type="number" name="max" min="0" step="1000" placeholder="$"></label>
+            </div>
+            <label class="campo"><span lang="es">Habitaciones</span><span lang="en">Bedrooms</span>
+              <select name="habitaciones">
+                <option value="0" data-en="Any">Cualquiera</option>
+                <option value="1" data-en="1+">1 o más</option>
+                <option value="2" data-en="2+">2 o más</option>
+                <option value="3" data-en="3+">3 o más</option>
+              </select>
+            </label>
+            <label class="opcion"><input type="checkbox" name="reposeida" value="si"> <span lang="es">Solo reposeídas</span><span lang="en">Bank-owned only</span></label>
+            <label class="opcion"><input type="checkbox" name="inversion" value="si"> <span lang="es">Solo para inversión</span><span lang="en">Investment only</span></label>
+            <label class="campo"><span lang="es">Ordenar</span><span lang="en">Sort</span>
+              <select name="orden">
+                <option value="" data-en="Newest">Más recientes</option>
+                <option value="asc" data-en="Price: low to high">Precio: menor a mayor</option>
+                <option value="desc" data-en="Price: high to low">Precio: mayor a menor</option>
+              </select>
+            </label>
+            <button class="btn btn-secundario" type="reset"><span lang="es">Limpiar filtros</span><span lang="en">Clear filters</span></button>
+            <div class="aviso-reposeidas">
+              <span lang="es">¿Buscas reposeídas? Mira el listado completo y actualizado.</span><span lang="en">Looking for bank-owned homes? See the full, updated list.</span>
+              <a class="btn btn-dorado" href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Ver reposeídas ↗</span><span lang="en">See bank-owned ↗</span></a>
+            </div>
+          </form>
         </aside>
 
         <div>
-          <div class="seccion-cabeza" style="margin-bottom:1rem; align-items:center">
-            <p class="resultado-cuenta" id="cuenta" style="margin:0"></p>
-            <label class="campo" style="flex-direction:row; align-items:center; gap:.5rem"><span data-t="ordenar"></span>
-              <select id="f-orden" style="width:auto"></select>
-            </label>
+          <h2 id="titulo-listado" class="solo-lectores"><span lang="es">Resultados</span><span lang="en">Results</span></h2>
+          <p class="resultado-cuenta" aria-live="polite"><span lang="es" id="cuenta-es">12 propiedades encontradas</span><span lang="en" id="cuenta-en">12 properties found</span></p>
+          <p class="vacio" id="sin-resultados" hidden><span lang="es">No hay propiedades con esos filtros. Prueba quitando alguno.</span><span lang="en">No properties match those filters. Try removing one.</span></p>
+          <div class="rejilla" id="lista">
+            <article class="tarjeta" data-operacion="venta" data-tipo="casa" data-pueblo="Cidra" data-precio="329000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="0">
+              <a class="tarjeta-enlace" href="propiedades/casa-rio-abajo-cidra.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/rio-abajo-cidra/01-fachada.webp" alt="Fachada — Casa remodelada con terraza panorámica en Cidra" title="Casa remodelada con terraza panorámica en Cidra" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                  <p class="precio">$329,000</p>
+                  <h3><span lang="es">Casa remodelada con terraza panorámica en Cidra</span><span lang="en">Remodeled house with panoramic terrace in Cidra</span></h3>
+                  <p class="zona">📍 Bo. Río Abajo, Cidra, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>3</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="venta" data-tipo="apartamento" data-pueblo="Canóvanas" data-precio="205000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="1">
+              <a class="tarjeta-enlace" href="propiedades/apartamento-plaza-del-este-canovanas.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/plaza-del-este-canovanas/01-complejo.webp" alt="Complejo — Apartamento en venta en Plaza del Este, Canóvanas" title="Apartamento en venta en Plaza del Este, Canóvanas" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                  <p class="precio">$205,000</p>
+                  <h3><span lang="es">Apartamento en venta en Plaza del Este, Canóvanas</span><span lang="en">Apartment for sale at Plaza del Este, Canóvanas</span></h3>
+                  <p class="zona">📍 Plaza del Este, Canóvanas, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="venta" data-tipo="casa" data-pueblo="Carolina" data-precio="285000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="2">
+              <a class="tarjeta-enlace" href="propiedades/casa-metropolis-carolina.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/metropolis-carolina/01-fachada.webp" alt="Fachada — Casa remodelada en Urb. Metrópolis, Carolina" title="Casa remodelada en Urb. Metrópolis, Carolina" width="400" height="300" loading="lazy">
+                  <figcaption>Foto/render: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                  <p class="precio">$285,000</p>
+                  <h3><span lang="es">Casa remodelada en Urb. Metrópolis, Carolina</span><span lang="en">Remodeled house in Urb. Metrópolis, Carolina</span></h3>
+                  <p class="zona">📍 Urb. Metrópolis, Carolina, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="venta" data-tipo="multifamiliar" data-pueblo="Humacao" data-precio="165000" data-habitaciones="5" data-reposeida="no" data-inversion="si" data-orden="3">
+              <a class="tarjeta-enlace" href="propiedades/multifamiliar-mambiche-blanco-humacao.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/mambiche-blanco-humacao/01-fachada.webp" alt="Fachada — Multifamiliar de 3 unidades en Humacao" title="Multifamiliar de 3 unidades en Humacao" width="400" height="300" loading="lazy">
+                  <figcaption>Foto/render: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Multifamiliar</span><span lang="en">Multifamily</span></span> <span class="chip inversion"><span lang="es">Inversión</span><span lang="en">Investment</span></span></p>
+                  <p class="precio">$165,000 <span class="precio-nota"><span lang="es">Negociable</span><span lang="en">Negotiable</span></span></p>
+                  <h3><span lang="es">Multifamiliar de 3 unidades en Humacao</span><span lang="en">3-unit multifamily property in Humacao</span></h3>
+                  <p class="zona">📍 Bo. Mambiche Blanco, Humacao, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">unid.</span><span lang="en">units</span></li><li><strong>5</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>6</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="venta" data-tipo="apartamento" data-pueblo="Caguas" data-precio="349000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="4">
+              <a class="tarjeta-enlace" href="propiedades/apartamento-armonia-los-prados-caguas.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/armonia-los-prados-caguas/01-vista-aerea.webp" alt="Vista aérea — Apartamento en venta en Condominio Armonía, Los Prados" title="Apartamento en venta en Condominio Armonía, Los Prados" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                  <p class="precio">$349,000</p>
+                  <h3><span lang="es">Apartamento en venta en Condominio Armonía, Los Prados</span><span lang="en">Apartment for sale at Armonía Condominium, Los Prados</span></h3>
+                  <p class="zona">📍 Cond. Armonía en Los Prados, Caguas, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="renta" data-tipo="casa" data-pueblo="San Juan" data-precio="1100" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="5">
+              <a class="tarjeta-enlace" href="propiedades/casa-valencia-san-juan.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/valencia-san-juan/01-fachada.webp" alt="Fachada — Casa en renta en Urb. Valencia, San Juan" title="Casa en renta en Urb. Valencia, San Juan" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip renta"><span lang="es">Renta</span><span lang="en">For rent</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                  <p class="precio">$1,100 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></p>
+                  <h3><span lang="es">Casa en renta en Urb. Valencia, San Juan</span><span lang="en">House for rent in Urb. Valencia, San Juan</span></h3>
+                  <p class="zona">📍 Urb. Valencia, San Juan, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>1</strong> <span lang="es">baño</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="venta" data-tipo="multifamiliar" data-pueblo="Trujillo Alto" data-precio="300000" data-habitaciones="6" data-reposeida="no" data-inversion="si" data-orden="6">
+              <a class="tarjeta-enlace" href="propiedades/multifamiliar-villa-del-caney-trujillo-alto.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/villa-del-caney-trujillo-alto/01-fachada.webp" alt="Fachada — Multifamiliar en Villa del Caney, Trujillo Alto" title="Multifamiliar en Villa del Caney, Trujillo Alto" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Multifamiliar</span><span lang="en">Multifamily</span></span> <span class="chip inversion"><span lang="es">Inversión</span><span lang="en">Investment</span></span></p>
+                  <p class="precio">$300,000</p>
+                  <h3><span lang="es">Multifamiliar en Villa del Caney, Trujillo Alto</span><span lang="en">Multifamily home in Villa del Caney, Trujillo Alto</span></h3>
+                  <p class="zona">📍 Urb. Villa del Caney, Trujillo Alto, PR</p>
+                  <ul class="datos"><li><strong>2</strong> <span lang="es">unid.</span><span lang="en">units</span></li><li><strong>6</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>3</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="renta" data-tipo="apartamento" data-pueblo="Trujillo Alto" data-precio="1175" data-habitaciones="2" data-reposeida="no" data-inversion="no" data-orden="7">
+              <a class="tarjeta-enlace" href="propiedades/apartamento-universal-plaza-trujillo-alto.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/universal-plaza-trujillo-alto/01-fachada.webp" alt="Fachada — Apartamento en renta en Condominio Universal Plaza" title="Apartamento en renta en Condominio Universal Plaza" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip renta"><span lang="es">Renta</span><span lang="en">For rent</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                  <p class="precio">$1,175 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></p>
+                  <h3><span lang="es">Apartamento en renta en Condominio Universal Plaza</span><span lang="en">Apartment for rent at Universal Plaza Condominium</span></h3>
+                  <p class="zona">📍 Cond. Universal Plaza, Trujillo Alto, PR</p>
+                  <ul class="datos"><li><strong>2</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>1</strong> <span lang="es">baño</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="renta" data-tipo="apartamento" data-pueblo="Canóvanas" data-precio="1050" data-habitaciones="2" data-reposeida="no" data-inversion="no" data-orden="8">
+              <a class="tarjeta-enlace" href="propiedades/apartamento-loiza-valley-canovanas.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/loiza-valley-canovanas/01-fachada.webp" alt="Fachada — Apartamento en renta en Loíza Valley, Canóvanas" title="Apartamento en renta en Loíza Valley, Canóvanas" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip renta"><span lang="es">Renta</span><span lang="en">For rent</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                  <p class="precio">$1,050 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></p>
+                  <h3><span lang="es">Apartamento en renta en Loíza Valley, Canóvanas</span><span lang="en">Apartment for rent in Loíza Valley, Canóvanas</span></h3>
+                  <p class="zona">📍 Urb. Loíza Valley, Canóvanas, PR</p>
+                  <ul class="datos"><li><strong>2</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>1</strong> <span lang="es">baño</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="renta" data-tipo="casa" data-pueblo="Carolina" data-precio="1400" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="9">
+              <a class="tarjeta-enlace" href="propiedades/casa-country-club-carolina.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/country-club-carolina/01-fachada.webp" alt="Fachada — Casa en renta en Country Club (primer piso)" title="Casa en renta en Country Club (primer piso)" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip renta"><span lang="es">Renta</span><span lang="en">For rent</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                  <p class="precio">$1,400 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></p>
+                  <h3><span lang="es">Casa en renta en Country Club (primer piso)</span><span lang="en">House for rent in Country Club (first floor)</span></h3>
+                  <p class="zona">📍 Country Club, Carolina, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>2</strong> <span lang="es">baños</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="venta" data-tipo="casa" data-pueblo="Trujillo Alto" data-precio="180000" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="10">
+              <a class="tarjeta-enlace" href="propiedades/casa-trujillo-alto.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/trujillo-alto/01-fachada.webp" alt="Fachada — Casa con amplio terreno en Trujillo Alto" title="Casa con amplio terreno en Trujillo Alto" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip venta"><span lang="es">Venta</span><span lang="en">For sale</span></span> <span class="chip tipo"><span lang="es">Casa</span><span lang="en">House</span></span></p>
+                  <p class="precio">$180,000</p>
+                  <h3><span lang="es">Casa con amplio terreno en Trujillo Alto</span><span lang="en">House with large lot in Trujillo Alto</span></h3>
+                  <p class="zona">📍 Trujillo Alto, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>1</strong> <span lang="es">baño</span><span lang="en">ba</span></li><li><strong>2,000</strong> m²</li></ul>
+                  <p class="aviso-tarjeta">⚠️ <span lang="es">Esta propiedad no se podrá mostrar hasta nuevo aviso</span><span lang="en">This property cannot be shown until further notice</span></p>
+                </div>
+              </a>
+            </article>
+            <article class="tarjeta" data-operacion="renta" data-tipo="apartamento" data-pueblo="Fajardo" data-precio="1300" data-habitaciones="3" data-reposeida="no" data-inversion="no" data-orden="11">
+              <a class="tarjeta-enlace" href="propiedades/apartamento-quintas-de-fajardo.html">
+                <figure class="tarjeta-foto">
+                  <img src="fotos/quintas-fajardo/01-fachada.webp" alt="Fachada — Apartamento remodelado en Quintas de Fajardo" title="Apartamento remodelado en Quintas de Fajardo" width="400" height="300" loading="lazy">
+                  <figcaption>Foto: Fantastic Property</figcaption>
+                </figure>
+                <div class="tarjeta-cuerpo">
+                  <p class="chips"><span class="chip renta"><span lang="es">Renta</span><span lang="en">For rent</span></span> <span class="chip tipo"><span lang="es">Apartamento</span><span lang="en">Apartment</span></span></p>
+                  <p class="precio">$1,300 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></p>
+                  <h3><span lang="es">Apartamento remodelado en Quintas de Fajardo</span><span lang="en">Remodeled apartment in Quintas de Fajardo</span></h3>
+                  <p class="zona">📍 Urb. Quintas de Fajardo, Fajardo, PR</p>
+                  <ul class="datos"><li><strong>3</strong> <span lang="es">hab.</span><span lang="en">bd</span></li><li><strong>1</strong> <span lang="es">baño</span><span lang="en">ba</span></li></ul>
+                </div>
+              </a>
+            </article>
           </div>
-          <div class="rejilla" id="lista"></div>
         </div>
       </div>
     </section>
+
+    <!-- Tabla de resumen (thead, tbody, tfoot y caption) -->
+    <section class="seccion" aria-labelledby="titulo-resumen">
+      <div class="contenedor">
+        <h2 id="titulo-resumen"><span lang="es">Resumen de propiedades</span><span lang="en">Listings summary</span></h2>
+        <div class="tabla-envoltura">
+          <table>
+            <caption><span lang="es">Propiedades disponibles de Fantastic Property</span><span lang="en">Fantastic Property available listings</span></caption>
+            <thead>
+              <tr>
+                <th scope="col"><span lang="es">Propiedad</span><span lang="en">Property</span></th>
+                <th scope="col"><span lang="es">Pueblo</span><span lang="en">Town</span></th>
+                <th scope="col"><span lang="es">Operación</span><span lang="en">Listing</span></th>
+                <th scope="col"><span lang="es">Tipo</span><span lang="en">Type</span></th>
+                <th scope="col"><span lang="es">Precio</span><span lang="en">Price</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="propiedades/apartamento-quintas-de-fajardo.html"><span lang="es">Apartamento remodelado en Quintas de Fajardo</span><span lang="en">Remodeled apartment in Quintas de Fajardo</span></a></td>
+                <td>Fajardo</td>
+                <td><span lang="es">Renta</span><span lang="en">For rent</span></td>
+                <td><span lang="es">Apartamento</span><span lang="en">Apartment</span></td>
+                <td>$1,300 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/casa-trujillo-alto.html"><span lang="es">Casa con amplio terreno en Trujillo Alto</span><span lang="en">House with large lot in Trujillo Alto</span></a></td>
+                <td>Trujillo Alto</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Casa</span><span lang="en">House</span></td>
+                <td>$180,000</td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/casa-country-club-carolina.html"><span lang="es">Casa en renta en Country Club (primer piso)</span><span lang="en">House for rent in Country Club (first floor)</span></a></td>
+                <td>Carolina</td>
+                <td><span lang="es">Renta</span><span lang="en">For rent</span></td>
+                <td><span lang="es">Casa</span><span lang="en">House</span></td>
+                <td>$1,400 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/apartamento-loiza-valley-canovanas.html"><span lang="es">Apartamento en renta en Loíza Valley, Canóvanas</span><span lang="en">Apartment for rent in Loíza Valley, Canóvanas</span></a></td>
+                <td>Canóvanas</td>
+                <td><span lang="es">Renta</span><span lang="en">For rent</span></td>
+                <td><span lang="es">Apartamento</span><span lang="en">Apartment</span></td>
+                <td>$1,050 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/apartamento-universal-plaza-trujillo-alto.html"><span lang="es">Apartamento en renta en Condominio Universal Plaza</span><span lang="en">Apartment for rent at Universal Plaza Condominium</span></a></td>
+                <td>Trujillo Alto</td>
+                <td><span lang="es">Renta</span><span lang="en">For rent</span></td>
+                <td><span lang="es">Apartamento</span><span lang="en">Apartment</span></td>
+                <td>$1,175 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/multifamiliar-villa-del-caney-trujillo-alto.html"><span lang="es">Multifamiliar en Villa del Caney, Trujillo Alto</span><span lang="en">Multifamily home in Villa del Caney, Trujillo Alto</span></a></td>
+                <td>Trujillo Alto</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Multifamiliar</span><span lang="en">Multifamily</span></td>
+                <td>$300,000</td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/casa-valencia-san-juan.html"><span lang="es">Casa en renta en Urb. Valencia, San Juan</span><span lang="en">House for rent in Urb. Valencia, San Juan</span></a></td>
+                <td>San Juan</td>
+                <td><span lang="es">Renta</span><span lang="en">For rent</span></td>
+                <td><span lang="es">Casa</span><span lang="en">House</span></td>
+                <td>$1,100 <small><span lang="es">/mes</span><span lang="en">/mo</span></small></td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/apartamento-armonia-los-prados-caguas.html"><span lang="es">Apartamento en venta en Condominio Armonía, Los Prados</span><span lang="en">Apartment for sale at Armonía Condominium, Los Prados</span></a></td>
+                <td>Caguas</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Apartamento</span><span lang="en">Apartment</span></td>
+                <td>$349,000</td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/multifamiliar-mambiche-blanco-humacao.html"><span lang="es">Multifamiliar de 3 unidades en Humacao</span><span lang="en">3-unit multifamily property in Humacao</span></a></td>
+                <td>Humacao</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Multifamiliar</span><span lang="en">Multifamily</span></td>
+                <td>$165,000 <span class="precio-nota"><span lang="es">Negociable</span><span lang="en">Negotiable</span></span></td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/casa-metropolis-carolina.html"><span lang="es">Casa remodelada en Urb. Metrópolis, Carolina</span><span lang="en">Remodeled house in Urb. Metrópolis, Carolina</span></a></td>
+                <td>Carolina</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Casa</span><span lang="en">House</span></td>
+                <td>$285,000</td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/apartamento-plaza-del-este-canovanas.html"><span lang="es">Apartamento en venta en Plaza del Este, Canóvanas</span><span lang="en">Apartment for sale at Plaza del Este, Canóvanas</span></a></td>
+                <td>Canóvanas</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Apartamento</span><span lang="en">Apartment</span></td>
+                <td>$205,000</td>
+              </tr>
+              <tr>
+                <td><a href="propiedades/casa-rio-abajo-cidra.html"><span lang="es">Casa remodelada con terraza panorámica en Cidra</span><span lang="en">Remodeled house with panoramic terrace in Cidra</span></a></td>
+                <td>Cidra</td>
+                <td><span lang="es">Venta</span><span lang="en">For sale</span></td>
+                <td><span lang="es">Casa</span><span lang="en">House</span></td>
+                <td>$329,000</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5"><span lang="es">Total: 12 propiedades (7 en venta y 5 en renta)</span><span lang="en">Total: 12 properties (7 for sale and 5 for rent)</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Referencias y créditos de imágenes ===== -->
+    <aside class="contenedor referencias" aria-labelledby="titulo-referencias">
+      <h2 id="titulo-referencias"><span lang="es">Referencias y créditos</span><span lang="en">References and credits</span></h2>
+      <p><strong><span lang="es">Fuentes consultadas</span><span lang="en">Sources</span>:</strong></p>
+      <ul>
+        <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Listado de propiedades reposeídas de Fantastic Property</span><span lang="en">Fantastic Property bank-owned listings</span></a></li>
+        <li><a href="https://www.hud.gov/" target="_blank" rel="noopener"><span lang="es">HUD — Departamento de Vivienda y Desarrollo Urbano de EE. UU.</span><span lang="en">HUD — U.S. Department of Housing and Urban Development</span></a></li>
+        <li><a href="https://www.crimpr.net/" target="_blank" rel="noopener"><span lang="es">CRIM — Centro de Recaudación de Ingresos Municipales</span><span lang="en">CRIM — Municipal Revenue Collection Center</span></a></li>
+        <li><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener"><span lang="es">MDN Web Docs: HTML, CSS y JavaScript</span><span lang="en">MDN Web Docs: HTML, CSS and JavaScript</span></a></li>
+      </ul>
+      <p><strong><span lang="es">Derechos de las imágenes</span><span lang="en">Image rights</span>:</strong></p>
+      <ul>
+        <li><span lang="es">Logo y fondo de portada: © Fantastic Property, usados con permiso.</span><span lang="en">Logo and cover background: © Fantastic Property, used with permission.</span></li>
+        <li><span lang="es">Fotos de las propiedades: © Fantastic Property. Algunas imágenes están optimizadas o son renders, como se indica en cada propiedad.</span><span lang="en">Property photos: © Fantastic Property. Some images are enhanced or renders, as noted on each property.</span></li>
+      </ul>
+    </aside>
   </main>
 
-  <footer id="pie"></footer>
+  <!-- ===== Pie de página: datos del negocio, autoría y fecha ===== -->
+  <footer class="sitio-pie">
+    <div class="contenedor pie-rejilla">
+      <section>
+        <h2>Fantastic Property</h2>
+        <p><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></p>
+        <p><strong>Xiomara Rosado · Lic. C-19844</strong></p>
+        <p><span lang="es">Especialistas en el Área Este y Metro de Puerto Rico.</span><span lang="en">Specialists in Puerto Rico's East and Metro areas.</span></p>
+      </section>
+      <section>
+        <h2><span lang="es">Contacto directo</span><span lang="en">Direct contact</span></h2>
+        <ul>
+          <li><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a></li>
+          <li><span lang="es">Celular</span><span lang="en">Cell</span>: <a href="tel:7874352631">787-435-2631</a></li>
+          <li>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Navegación</span><span lang="en">Navigation</span></h2>
+        <ul>
+          <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+          <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+          <li><a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a></li>
+          <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Propiedades reposeídas ↗</span><span lang="en">Bank-owned listings ↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Síguenos</span><span lang="en">Follow us</span></h2>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="https://wa.me/17874352631" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="contenedor pie-legal">
+      <p class="autoria">© <time datetime="2026-12-03"><span lang="es">3 de diciembre de 2026</span><span lang="en">December 3, 2026</span></time> Jesiel Ayala · Universidad Interamericana de Puerto Rico, Recinto de Fajardo · COMP 2051 · <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      <a class="volver-arriba" href="#arriba">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
 
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
-  <script src="assets/js/paginas/listado.js?v=202612030215"></script>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20de%20Fantastic%20Property." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+    <span class="solo-lectores">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/idioma.js?v=202612030247"></script>
+  <script src="assets/js/filtros.js?v=202612030247"></script>
 </body>
 </html>

@@ -2,51 +2,237 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacto y citas | Fantastic Property</title>
+  <meta name="description" content="Agenda una visita o asesoría con Fantastic Property en Luquillo, Puerto Rico. Oficina 787-809-0202, celular y WhatsApp 787-435-2631.">
+  <meta name="keywords" content="contacto Fantastic Property, agendar visita, corredora Luquillo, WhatsApp">
+  <meta name="author" content="Jesiel Ayala">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030247">
 </head>
-<body data-pagina="contacto">
-  <header id="encabezado"></header>
-
-  <main>
-    <section class="cabecera-pagina">
+<body>
+  <!-- ===== Encabezado: logo, título y menú principal ===== -->
+  <header class="sitio-encabezado" id="arriba">
+    <div class="barra-sup">
       <div class="contenedor">
-        <h1 data-t="contactoTitulo"></h1>
-        <p data-t="contactoSub"></p>
+        <p><span lang="es">Corredora responsable</span><span lang="en">Responsible broker</span>: <strong>Xiomara Rosado, Lic. C-19844</strong></p>
+        <p><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a> · Cel: <a href="tel:7874352631">787-435-2631</a></p>
+      </div>
+    </div>
+    <div class="contenedor encabezado-principal">
+      <a class="marca" href="index.html">
+        <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property: una llave verde con casas azules" title="Fantastic Property" width="123" height="52">
+        <span class="marca-texto">
+          <span class="marca-nombre">Fantastic Property</span>
+          <span class="marca-lema"><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></span>
+        </span>
+      </a>
+      <!-- Menú para celular: la casilla escondida abre y cierra el menú solo con CSS -->
+      <input type="checkbox" id="menu-abierto" class="menu-check">
+      <label for="menu-abierto" class="menu-boton"><span aria-hidden="true">☰</span><span class="solo-lectores">Menú</span></label>
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+        <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+        <li><a href="nosotros.html"><span lang="es">Nosotros</span><span lang="en">About us</span></a></li>
+        <li><a href="contacto.html" aria-current="page"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <section class="cabecera-pagina" aria-labelledby="titulo-pagina">
+      <div class="contenedor">
+        <h1 id="titulo-pagina"><span lang="es">Contacto y citas</span><span lang="en">Contact &amp; appointments</span></h1>
+        <p lang="es">Agenda tu visita o asesoría directamente con Xiomara Rosado (Lic. C-19844).</p>
+        <p lang="en">Book your showing or consultation directly with Xiomara Rosado (Lic. C-19844).</p>
       </div>
     </section>
 
-    <section class="seccion">
+    <section class="seccion" aria-labelledby="titulo-escribenos">
       <div class="contenedor contacto">
-        <div class="contacto-info" id="info"></div>
+        <div>
+          <h2 id="titulo-escribenos"><span lang="es">Escríbenos o llámanos</span><span lang="en">Write or call us</span></h2>
+          <p lang="es">La forma más rápida de comunicarte con nosotros es por WhatsApp. También puedes llamar a la oficina o al celular en horario laborable, o llenar el formulario de esta página para pedir una cita. Al enviarlo se abrirá WhatsApp con tu solicitud ya escrita; nosotros te confirmaremos el día y la hora por ese mismo medio.</p>
+          <p lang="en">The quickest way to reach us is WhatsApp. You can also call the office or cell during business hours, or fill out the form on this page to request an appointment. When you send it, WhatsApp opens with your request already written; we'll confirm the day and time there.</p>
+          <ul class="contacto-info">
+            <li><p class="icono" aria-hidden="true">🏢</p><p><small><span lang="es">Oficina</span><span lang="en">Office</span></small><a href="tel:7878090202"><strong>787-809-0202</strong></a></p></li>
+            <li><p class="icono" aria-hidden="true">📱</p><p><small><span lang="es">Celular / WhatsApp</span><span lang="en">Cell / WhatsApp</span></small><a href="tel:7874352631"><strong>787-435-2631</strong></a></p></li>
+            <li><p class="icono" aria-hidden="true">📍</p><p><small><span lang="es">Dirección</span><span lang="en">Address</span></small><strong>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</strong></p></li>
+            <li><p class="icono" aria-hidden="true">🕘</p><p><small><span lang="es">Horario</span><span lang="en">Hours</span></small><strong><span lang="es">Lunes a sábado, 9:00 AM – 5:00 PM</span><span lang="en">Monday to Saturday, 9:00 AM – 5:00 PM</span></strong></p></li>
+          </ul>
+          <iframe class="mapa" title="Mapa de la oficina de Fantastic Property en Luquillo" loading="lazy" src="https://maps.google.com/maps?q=160%20Calle%20Quinto%20Centenario%2C%20Unit%20349%2C%20Luquillo%2C%20PR%2000773&amp;z=15&amp;output=embed"></iframe>
+        </div>
 
-        <form class="formulario" id="form-cita">
+        <!-- Formulario de citas (lo valida contacto.js) -->
+        <form class="formulario" id="form-cita" novalidate>
+          <h2><span lang="es">Pide tu cita</span><span lang="en">Request an appointment</span></h2>
+          <label class="campo"><span lang="es">Nombre completo</span><span lang="en">Full name</span> *
+            <input type="text" name="nombre" required minlength="3" autocomplete="name" placeholder="Ej. Carlos Rivera" data-en-placeholder="e.g. Carlos Rivera">
+          </label>
+          <p class="error" id="error-nombre" hidden></p>
           <div class="dos-col">
-            <label class="campo"><span data-t="nombre"></span><input id="c-nombre" required autocomplete="name" placeholder="Ej. Carlos Rivera"></label>
-            <label class="campo"><span data-t="tuTel"></span><input id="c-tel" type="tel" required autocomplete="tel" placeholder="787-000-0000"></label>
+            <div>
+              <label class="campo"><span lang="es">Teléfono</span><span lang="en">Phone</span> *
+                <input type="tel" name="telefono" required autocomplete="tel" placeholder="787-000-0000">
+              </label>
+              <p class="error" id="error-telefono" hidden></p>
+            </div>
+            <div>
+              <label class="campo"><span lang="es">Correo (opcional)</span><span lang="en">Email (optional)</span>
+                <input type="email" name="correo" autocomplete="email" placeholder="nombre@correo.com" data-en-placeholder="name@email.com">
+              </label>
+              <p class="error" id="error-correo" hidden></p>
+            </div>
           </div>
-          <label class="campo"><span data-t="tipoConsulta"></span><select id="c-tipo"></select></label>
+          <label class="campo"><span lang="es">Tipo de consulta</span><span lang="en">Type of inquiry</span>
+            <select name="tipo">
+              <option value="Visita a propiedad" data-en="Property showing">Visita a propiedad</option>
+              <option value="Vender mi propiedad" data-en="Selling my property">Vender mi propiedad</option>
+              <option value="Asesoría de inversión" data-en="Investment / multifamily advice">Asesoría de inversión / multifamiliar</option>
+              <option value="Propiedades reposeídas" data-en="Bank-owned guidance">Orientación sobre reposeídas</option>
+              <option value="Remodelación / handyman" data-en="Remodeling / handyman">Remodelación / handyman</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend><span lang="es">¿Cómo prefieres que te contactemos?</span><span lang="en">How should we contact you?</span></legend>
+            <div class="opciones-linea">
+              <label class="opcion"><input type="radio" name="medio" value="WhatsApp" checked> WhatsApp</label>
+              <label class="opcion"><input type="radio" name="medio" value="Llamada"> <span lang="es">Llamada</span><span lang="en">Phone call</span></label>
+              <label class="opcion"><input type="radio" name="medio" value="Correo"> <span lang="es">Correo</span><span lang="en">Email</span></label>
+            </div>
+          </fieldset>
           <div class="dos-col">
-            <label class="campo"><span data-t="fecha"></span><input id="c-fecha" type="date" required></label>
-            <label class="campo"><span data-t="hora"></span>
-              <select id="c-hora"><option>09:00 AM</option><option>11:00 AM</option><option>02:00 PM</option><option>04:00 PM</option></select>
+            <div>
+              <label class="campo"><span lang="es">Fecha preferida</span><span lang="en">Preferred date</span> *
+                <input type="date" name="fecha" required>
+              </label>
+              <p class="error" id="error-fecha" hidden></p>
+            </div>
+            <label class="campo"><span lang="es">Horario preferido</span><span lang="en">Preferred time</span>
+              <select name="hora">
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+              </select>
             </label>
           </div>
-          <label class="campo"><span data-t="mensaje"></span><textarea id="c-mensaje"></textarea></label>
-          <button class="btn btn-whatsapp btn-bloque" type="submit" data-t="enviar"></button>
-          <p class="nota" data-t="notaForm"></p>
+          <label class="campo"><span lang="es">Mensaje (opcional)</span><span lang="en">Message (optional)</span>
+            <textarea name="mensaje" rows="4" placeholder="¿Qué propiedad te interesa?" data-en-placeholder="Which property are you interested in?"></textarea>
+          </label>
+          <label class="opcion"><input type="checkbox" name="acepto"> <span lang="es">Acepto los <a href="terminos.html">términos y condiciones</a></span><span lang="en">I accept the <a href="terminos.html">terms and conditions</a></span></label>
+          <p class="error" id="error-acepto" hidden></p>
+          <button class="btn btn-whatsapp btn-bloque" type="submit"><span lang="es">Enviar solicitud por WhatsApp</span><span lang="en">Send request via WhatsApp</span></button>
+          <p class="nota" lang="es">Al enviar se abrirá WhatsApp con tu solicitud lista. Este sitio no guarda tus datos.</p>
+          <p class="nota" lang="en">Sending opens WhatsApp with your request ready. This site does not store your data.</p>
         </form>
       </div>
     </section>
+
+    <section class="seccion alt" aria-labelledby="titulo-antes">
+      <div class="contenedor texto-largo">
+        <h2 id="titulo-antes"><span lang="es">Antes de tu cita</span><span lang="en">Before your appointment</span></h2>
+        <article>
+          <h3><span lang="es">Qué llevar</span><span lang="en">What to bring</span></h3>
+          <p lang="es">Para que la visita sea productiva, ten a mano lo que aplique a tu caso. Si buscas rentar: identificación con foto, evidencia de ingresos y el dinero del depósito. Si buscas comprar: una precualificación de tu banco o cooperativa, o evidencia de fondos. Si quieres vender o rentar tu propiedad: la escritura o el título, y cualquier información sobre deudas, contribuciones o mantenimiento pendientes. Con esa información podremos darte una respuesta clara desde la primera reunión.</p>
+          <p lang="en">To make the visit productive, have what applies to you at hand. If you want to rent: photo ID, proof of income and the deposit money. If you want to buy: a pre-qualification from your bank or credit union, or proof of funds. If you want to sell or rent out your property: the deed or title, and any information on outstanding debts, taxes or maintenance fees. With that information we can give you a clear answer from the very first meeting.</p>
+        </article>
+        <article>
+          <h3><span lang="es">¿Cuánto tardan en responder?</span><span lang="en">How fast do you reply?</span></h3>
+          <p lang="es">Respondemos los mensajes de WhatsApp el mismo día, de lunes a sábado. Si escribes de noche o en domingo, te contestaremos a primera hora del siguiente día laborable. Para asuntos urgentes, lo mejor es llamar al celular.</p>
+          <p lang="en">We answer WhatsApp messages the same day, Monday to Saturday. If you write at night or on Sunday, we'll reply first thing the next business day. For urgent matters, it's best to call the cell phone.</p>
+        </article>
+        <article>
+          <h3><span lang="es">¿Las consultas tienen costo?</span><span lang="en">Do consultations cost anything?</span></h3>
+          <p lang="es">No. La primera conversación y la orientación inicial son gratis y sin compromiso. Si decides vender o rentar tu propiedad con nosotros, te explicaremos por escrito la comisión antes de firmar cualquier acuerdo. Los estimados de remodelación también son gratis.</p>
+          <p lang="en">No. The first conversation and initial guidance are free and carry no obligation. If you decide to sell or rent your property with us, we'll explain the commission in writing before you sign any agreement. Remodeling estimates are free as well.</p>
+        </article>
+        <article>
+          <h3><span lang="es">¿Puedo visitar una propiedad sin cita?</span><span lang="en">Can I visit a property without an appointment?</span></h3>
+          <p lang="es">No. Por seguridad de los dueños y de los visitantes, todas las visitas se hacen con cita previa y en compañía de la corredora. Algunas propiedades pueden tener un aviso de que no se pueden mostrar por un tiempo; en ese caso, escríbenos y te avisaremos en cuanto estén disponibles.</p>
+          <p lang="en">No. For the safety of owners and visitors, every showing is by appointment and accompanied by the broker. Some properties may carry a notice that they can't be shown for a while; in that case, write to us and we'll let you know as soon as they're available.</p>
+        </article>
+        <article>
+          <h3><span lang="es">Quiero vender o rentar mi propiedad, ¿cómo empiezo?</span><span lang="en">I want to sell or rent out my property. How do I start?</span></h3>
+          <p lang="es">Escríbenos con el pueblo, el tipo de propiedad y algunas fotos, si las tienes. Coordinaremos una visita para conocerla, te daremos una idea del precio de mercado y te explicaremos cómo la promoveríamos. Si necesita arreglos antes de salir al mercado, nuestro equipo de remodelación y handyman puede ayudarte con un estimado gratis.</p>
+          <p lang="en">Send us the town, the property type and a few photos if you have them. We'll schedule a visit to see it, give you an idea of the market price and explain how we would promote it. If it needs repairs before going on the market, our remodeling and handyman team can help with a free estimate.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Referencias y créditos de imágenes ===== -->
+    <aside class="contenedor referencias" aria-labelledby="titulo-referencias">
+      <h2 id="titulo-referencias"><span lang="es">Referencias y créditos</span><span lang="en">References and credits</span></h2>
+      <p><strong><span lang="es">Fuentes consultadas</span><span lang="en">Sources</span>:</strong></p>
+      <ul>
+        <li><a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a></li>
+        <li><a href="https://www.daco.pr.gov/" target="_blank" rel="noopener"><span lang="es">DACO — Departamento de Asuntos del Consumidor de Puerto Rico</span><span lang="en">DACO — Puerto Rico Department of Consumer Affairs</span></a></li>
+        <li><a href="https://www.hud.gov/" target="_blank" rel="noopener"><span lang="es">HUD — Departamento de Vivienda y Desarrollo Urbano de EE. UU.</span><span lang="en">HUD — U.S. Department of Housing and Urban Development</span></a></li>
+        <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener"><span lang="es">WhatsApp — mensajería</span><span lang="en">WhatsApp — messaging</span></a></li>
+      </ul>
+      <p><strong><span lang="es">Derechos de las imágenes</span><span lang="en">Image rights</span>:</strong></p>
+      <ul>
+        <li><span lang="es">Logo y fondo de portada: © Fantastic Property, usados con permiso.</span><span lang="en">Logo and cover background: © Fantastic Property, used with permission.</span></li>
+        <li><span lang="es">Mapa: © Google Maps.</span><span lang="en">Map: © Google Maps.</span></li>
+      </ul>
+    </aside>
   </main>
 
-  <footer id="pie"></footer>
+  <!-- ===== Pie de página: datos del negocio, autoría y fecha ===== -->
+  <footer class="sitio-pie">
+    <div class="contenedor pie-rejilla">
+      <section>
+        <h2>Fantastic Property</h2>
+        <p><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></p>
+        <p><strong>Xiomara Rosado · Lic. C-19844</strong></p>
+        <p><span lang="es">Especialistas en el Área Este y Metro de Puerto Rico.</span><span lang="en">Specialists in Puerto Rico's East and Metro areas.</span></p>
+      </section>
+      <section>
+        <h2><span lang="es">Contacto directo</span><span lang="en">Direct contact</span></h2>
+        <ul>
+          <li><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a></li>
+          <li><span lang="es">Celular</span><span lang="en">Cell</span>: <a href="tel:7874352631">787-435-2631</a></li>
+          <li>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Navegación</span><span lang="en">Navigation</span></h2>
+        <ul>
+          <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+          <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+          <li><a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a></li>
+          <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Propiedades reposeídas ↗</span><span lang="en">Bank-owned listings ↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Síguenos</span><span lang="en">Follow us</span></h2>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="https://wa.me/17874352631" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="contenedor pie-legal">
+      <p class="autoria">© <time datetime="2026-12-03"><span lang="es">3 de diciembre de 2026</span><span lang="en">December 3, 2026</span></time> Jesiel Ayala · Universidad Interamericana de Puerto Rico, Recinto de Fajardo · COMP 2051 · <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      <a class="volver-arriba" href="#arriba">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
 
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
-  <script src="assets/js/paginas/contacto.js?v=202612030215"></script>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20de%20Fantastic%20Property." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+    <span class="solo-lectores">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/idioma.js?v=202612030247"></script>
+  <script src="assets/js/contacto.js?v=202612030247"></script>
 </body>
 </html>

@@ -2,46 +2,195 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Servicios | Fantastic Property</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios: compra, venta, rentas y remodelación | Fantastic Property</title>
+  <meta name="description" content="Servicios de compra y venta, rentas, asesoría de inversión, propiedades reposeídas, remodelación y handyman en Puerto Rico.">
+  <meta name="keywords" content="corredora de bienes raíces, remodelación, handyman, asesoría de inversión, reposeídas Puerto Rico">
+  <meta name="author" content="Jesiel Ayala">
   <link rel="icon" href="fotos/logo.jpeg">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030215">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612030247">
 </head>
-<body data-pagina="servicios">
-  <header id="encabezado"></header>
+<body>
+  <!-- ===== Encabezado: logo, título y menú principal ===== -->
+  <header class="sitio-encabezado" id="arriba">
+    <div class="barra-sup">
+      <div class="contenedor">
+        <p><span lang="es">Corredora responsable</span><span lang="en">Responsible broker</span>: <strong>Xiomara Rosado, Lic. C-19844</strong></p>
+        <p><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a> · Cel: <a href="tel:7874352631">787-435-2631</a></p>
+      </div>
+    </div>
+    <div class="contenedor encabezado-principal">
+      <a class="marca" href="index.html">
+        <img src="fotos/logo.jpeg" alt="Logo de Fantastic Property: una llave verde con casas azules" title="Fantastic Property" width="123" height="52">
+        <span class="marca-texto">
+          <span class="marca-nombre">Fantastic Property</span>
+          <span class="marca-lema"><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></span>
+        </span>
+      </a>
+      <!-- Menú para celular: la casilla escondida abre y cierra el menú solo con CSS -->
+      <input type="checkbox" id="menu-abierto" class="menu-check">
+      <label for="menu-abierto" class="menu-boton"><span aria-hidden="true">☰</span><span class="solo-lectores">Menú</span></label>
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul>
+        <li><a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+        <li><a href="servicios.html" aria-current="page"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+        <li><a href="nosotros.html"><span lang="es">Nosotros</span><span lang="en">About us</span></a></li>
+        <li><a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
 
+  <!-- ===== Contenido principal ===== -->
   <main>
-    <section class="cabecera-pagina">
+    <section class="cabecera-pagina" aria-labelledby="titulo-pagina">
       <div class="contenedor">
-        <h1 data-t="serviciosTitulo"></h1>
-        <p data-t="serviciosSub"></p>
+        <h1 id="titulo-pagina"><span lang="es">Servicios</span><span lang="en">Services</span></h1>
+        <p lang="es">Además de bienes raíces, te ayudamos a mejorar tu propiedad.</p>
+        <p lang="en">Beyond real estate, we help you improve your property.</p>
       </div>
     </section>
 
-    <section class="seccion">
-      <div class="contenedor">
-        <div class="ventajas" id="servicios"></div>
+    <section class="seccion" aria-labelledby="titulo-intro">
+      <div class="contenedor texto-largo">
+        <h2 id="titulo-intro"><span lang="es">Todo lo que tu propiedad necesita, en un solo lugar</span><span lang="en">Everything your property needs, in one place</span></h2>
+        <p lang="es">Comprar, vender o rentar una propiedad son decisiones grandes, y casi nunca vienen solas: antes de vender hay que arreglar, antes de rentar hay que preparar, y antes de invertir hay que hacer números. Por eso en Fantastic Property reunimos en un solo equipo los servicios de corretaje de bienes raíces y los de remodelación y mantenimiento. Así no tienes que coordinar con varias compañías distintas ni repetir tu historia cada vez.</p>
+        <p lang="en">Buying, selling or renting a property are big decisions, and they rarely come alone: before selling you need repairs, before renting you need preparation, and before investing you need to run the numbers. That's why Fantastic Property brings real estate brokerage and remodeling and maintenance services together in one team. You don't have to coordinate several different companies or repeat your story every time.</p>
+        <p lang="es">Cada servicio empieza con una conversación sin compromiso. Nos cuentas lo que necesitas, visitamos la propiedad si hace falta y te damos una recomendación clara, con tiempos y costos estimados. Tú decides si seguimos adelante.</p>
+        <p lang="en">Every service starts with a no-obligation conversation. You tell us what you need, we visit the property if necessary and give you a clear recommendation with estimated times and costs. You decide whether we move forward.</p>
       </div>
     </section>
 
-    <section class="seccion" style="padding-top:0">
+    <section class="seccion alt" aria-labelledby="titulo-servicios">
       <div class="contenedor">
-        <div class="franja">
-          <div>
-            <h2 data-t="franjaTitulo"></h2>
-            <p data-t="franjaTexto"></p>
-          </div>
-          <a class="btn btn-dorado" href="contacto.html" data-t="agendar"></a>
+        <h2 id="titulo-servicios"><span lang="es">Nuestros servicios</span><span lang="en">Our services</span></h2>
+        <div class="ventajas">
+          <article class="ventaja">
+            <p class="icono" aria-hidden="true">🏡</p>
+            <h3><span lang="es">Compra y venta</span><span lang="en">Buying and selling</span></h3>
+            <p lang="es">Te acompañamos desde la búsqueda hasta el cierre. Si vas a comprar, filtramos las opciones según tu presupuesto, coordinamos las visitas y te ayudamos a preparar la oferta. Si vas a vender, evaluamos el precio de mercado, tomamos buenas fotos y promovemos tu propiedad hasta encontrar al comprador.</p>
+            <p lang="en">We guide you from search to closing. If you're buying, we filter options by budget, schedule showings and help you prepare the offer. If you're selling, we assess the market price, take good photos and promote your property until we find the buyer.</p>
+            <a class="btn btn-secundario" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20compra%20y%20venta." target="_blank" rel="noopener"><span lang="es">Pedir información</span><span lang="en">Request info</span></a>
+          </article>
+          <article class="ventaja">
+            <p class="icono" aria-hidden="true">🔑</p>
+            <h3><span lang="es">Rentas</span><span lang="en">Rentals</span></h3>
+            <p lang="es">Ayudamos a los dueños a encontrar inquilinos responsables y a los inquilinos a encontrar un hogar que se ajuste a su bolsillo. Revisamos documentos, explicamos los requisitos y preparamos contratos de renta claros para ambas partes.</p>
+            <p lang="en">We help owners find responsible tenants and help tenants find a home that fits their budget. We review documents, explain the requirements and prepare clear lease agreements for both sides.</p>
+            <a class="btn btn-secundario" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20rentas." target="_blank" rel="noopener"><span lang="es">Pedir información</span><span lang="en">Request info</span></a>
+          </article>
+          <article class="ventaja">
+            <p class="icono" aria-hidden="true">📈</p>
+            <h3><span lang="es">Asesoría de inversión</span><span lang="en">Investment advice</span></h3>
+            <p lang="es">Analizamos multifamiliares y propiedades con potencial de renta: cuánto podrían generar al mes, qué gastos tienen y en cuánto tiempo se recupera la inversión. Te damos los números claros para que decidas con confianza.</p>
+            <p lang="en">We analyze multifamily and income properties: how much they could earn per month, what expenses they carry and how long it takes to recover the investment. We give you clear numbers so you can decide with confidence.</p>
+            <a class="btn btn-secundario" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20asesor%C3%ADa%20de%20inversi%C3%B3n." target="_blank" rel="noopener"><span lang="es">Pedir información</span><span lang="en">Request info</span></a>
+          </article>
+          <article class="ventaja">
+            <p class="icono" aria-hidden="true">🏦</p>
+            <h3><span lang="es">Propiedades reposeídas</span><span lang="en">Bank-owned properties</span></h3>
+            <p lang="es">Las propiedades reposeídas pueden ser una gran oportunidad, pero su proceso es distinto. Te orientamos sobre los pasos, los documentos que pide el banco y las precauciones antes de hacer una oferta.</p>
+            <p lang="en">Bank-owned properties can be a great opportunity, but the process is different. We guide you through the steps, the documents the bank requires and the precautions to take before making an offer.</p>
+            <a class="btn btn-secundario" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20propiedades%20repose%C3%ADdas." target="_blank" rel="noopener"><span lang="es">Pedir información</span><span lang="en">Request info</span></a>
+          </article>
+          <article class="ventaja">
+            <p class="icono" aria-hidden="true">🛠️</p>
+            <h3><span lang="es">Remodelación</span><span lang="en">Remodeling</span></h3>
+            <p lang="es">Remodelamos casas y negocios con un equipo de profesionales capacitados: cocinas, baños, pisos, pintura y más. Una buena remodelación aumenta el valor de tu propiedad y la hace más fácil de vender o rentar.</p>
+            <p lang="en">We remodel homes and businesses with a team of trained professionals: kitchens, bathrooms, floors, painting and more. A good remodel raises your property's value and makes it easier to sell or rent.</p>
+            <a class="btn btn-secundario" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20remodelaci%C3%B3n." target="_blank" rel="noopener"><span lang="es">Pedir información</span><span lang="en">Request info</span></a>
+          </article>
+          <article class="ventaja">
+            <p class="icono" aria-hidden="true">🔧</p>
+            <h3>Handyman</h3>
+            <p lang="es">Reparaciones y mantenimiento del día a día: pintura, plomería, electricidad menor, puertas, ventanas y pequeños arreglos. Ideal para preparar una propiedad antes de rentarla o venderla.</p>
+            <p lang="en">Everyday repairs and maintenance: painting, plumbing, minor electrical, doors, windows and small fixes. Ideal for getting a property ready before renting or selling it.</p>
+            <a class="btn btn-secundario" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20handyman." target="_blank" rel="noopener"><span lang="es">Pedir información</span><span lang="en">Request info</span></a>
+          </article>
         </div>
       </div>
     </section>
+
+    <section class="seccion" aria-labelledby="titulo-pedir">
+      <div class="contenedor texto-largo">
+        <h2 id="titulo-pedir"><span lang="es">Cómo pedir un servicio</span><span lang="en">How to request a service</span></h2>
+        <p lang="es">Escríbenos por WhatsApp usando el botón de cada servicio o llena el formulario de la página de contacto. Indícanos en qué pueblo está la propiedad y qué necesitas, y te responderemos el mismo día para coordinar una visita o una llamada. Si se trata de una remodelación, te prepararemos un estimado por escrito antes de comenzar cualquier trabajo.</p>
+        <p lang="en">Message us on WhatsApp using each service's button or fill out the form on the contact page. Tell us which town the property is in and what you need, and we'll reply the same day to schedule a visit or a call. For remodeling, we'll prepare a written estimate before starting any work.</p>
+        <p lang="es">Trabajamos principalmente en el Área Este y en el Área Metro de Puerto Rico. Si tu propiedad está en otro pueblo, escríbenos de todos modos: según el tipo de trabajo, podemos atenderte directamente o recomendarte a alguien de confianza en tu zona.</p>
+        <p lang="en">We work mainly in Puerto Rico's East and Metro areas. If your property is in another town, write to us anyway: depending on the job, we can serve you directly or refer you to someone we trust in your area.</p>
+        <p><a class="btn btn-primario" href="contacto.html"><span lang="es">Ir a contacto</span><span lang="en">Go to contact</span></a></p>
+      </div>
+    </section>
+
+    <!-- ===== Referencias y créditos de imágenes ===== -->
+    <aside class="contenedor referencias" aria-labelledby="titulo-referencias">
+      <h2 id="titulo-referencias"><span lang="es">Referencias y créditos</span><span lang="en">References and credits</span></h2>
+      <p><strong><span lang="es">Fuentes consultadas</span><span lang="en">Sources</span>:</strong></p>
+      <ul>
+        <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener"><span lang="es">Fantastic Property en Facebook</span><span lang="en">Fantastic Property on Facebook</span></a></li>
+        <li><a href="https://www.daco.pr.gov/" target="_blank" rel="noopener"><span lang="es">DACO — Departamento de Asuntos del Consumidor de Puerto Rico</span><span lang="en">DACO — Puerto Rico Department of Consumer Affairs</span></a></li>
+        <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Listado de propiedades reposeídas de Fantastic Property</span><span lang="en">Fantastic Property bank-owned listings</span></a></li>
+        <li><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener"><span lang="es">MDN Web Docs: HTML, CSS y JavaScript</span><span lang="en">MDN Web Docs: HTML, CSS and JavaScript</span></a></li>
+      </ul>
+      <p><strong><span lang="es">Derechos de las imágenes</span><span lang="en">Image rights</span>:</strong></p>
+      <ul>
+        <li><span lang="es">Logo y fondo de portada: © Fantastic Property, usados con permiso.</span><span lang="en">Logo and cover background: © Fantastic Property, used with permission.</span></li>
+        <li><span lang="es">Íconos: emojis estándar de Unicode.</span><span lang="en">Icons: standard Unicode emoji.</span></li>
+      </ul>
+    </aside>
   </main>
 
-  <footer id="pie"></footer>
+  <!-- ===== Pie de página: datos del negocio, autoría y fecha ===== -->
+  <footer class="sitio-pie">
+    <div class="contenedor pie-rejilla">
+      <section>
+        <h2>Fantastic Property</h2>
+        <p><span lang="es">Bienes Raíces e Inversiones en Puerto Rico</span><span lang="en">Puerto Rico Real Estate &amp; Investment</span></p>
+        <p><strong>Xiomara Rosado · Lic. C-19844</strong></p>
+        <p><span lang="es">Especialistas en el Área Este y Metro de Puerto Rico.</span><span lang="en">Specialists in Puerto Rico's East and Metro areas.</span></p>
+      </section>
+      <section>
+        <h2><span lang="es">Contacto directo</span><span lang="en">Direct contact</span></h2>
+        <ul>
+          <li><span lang="es">Oficina</span><span lang="en">Office</span>: <a href="tel:7878090202">787-809-0202</a></li>
+          <li><span lang="es">Celular</span><span lang="en">Cell</span>: <a href="tel:7874352631">787-435-2631</a></li>
+          <li>160 Calle Quinto Centenario, Unit 349, Luquillo, PR 00773</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Navegación</span><span lang="en">Navigation</span></h2>
+        <ul>
+          <li><a href="propiedades.html"><span lang="es">Propiedades</span><span lang="en">Properties</span></a></li>
+          <li><a href="servicios.html"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+          <li><a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a></li>
+          <li><a href="https://fantasticproperty.deshow.com/" target="_blank" rel="noopener"><span lang="es">Propiedades reposeídas ↗</span><span lang="en">Bank-owned listings ↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span lang="es">Síguenos</span><span lang="en">Follow us</span></h2>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1HEdCHQNML/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="https://wa.me/17874352631" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="contenedor pie-legal">
+      <p class="autoria">© <time datetime="2026-12-03"><span lang="es">3 de diciembre de 2026</span><span lang="en">December 3, 2026</span></time> Jesiel Ayala · Universidad Interamericana de Puerto Rico, Recinto de Fajardo · COMP 2051 · <a href="mailto:yesielxayala@gmail.com">yesielxayala@gmail.com</a></p>
+      <a class="volver-arriba" href="#arriba">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
 
-  <script src="datos/negocio.js?v=202612030215"></script>
-  <script src="datos/propiedades.js?v=202612030215"></script>
-  <script src="assets/js/app.js?v=202612030215"></script>
-  <script src="assets/js/paginas/servicios.js?v=202612030215"></script>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" href="https://wa.me/17874352631?text=Hola%20Xiomara%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20de%20Fantastic%20Property." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+    <span class="solo-lectores">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/idioma.js?v=202612030247"></script>
 </body>
 </html>
